@@ -1,0 +1,9 @@
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - curl
+  - unzip
+  - htslib>=1.19
+  - samtools>=1.19
+  - ncbi-datasets-cli

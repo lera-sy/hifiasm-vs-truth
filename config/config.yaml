@@ -1,0 +1,47 @@
+# hifiasm-vs-truth — main configuration
+# Everything site-specific (accounts, paths) lives here so the workflow stays portable.
+
+# ---------------------------------------------------------------------------
+# Storage: raw downloads and working files go to scratch, never to $VSC_HOME.
+# Check on the cluster which file systems are mounted on which cluster
+# (Mindwell vs wICE) before the first run.
+# ---------------------------------------------------------------------------
+# Environment variables ($VAR) are expanded at runtime, so no personal VSC ID
+# ends up in the public repo. All three are personal (not lab/project) storage.
+paths:
+  raw: $VSC_SCRATCH_LUSTRE1/hvt/raw     # downloads (deleted automatically after downsampling)
+  work: $VSC_SCRATCH_GPFS1/hvt/work     # downsampled reads, k-mer dbs, assemblies
+  keep: $VSC_DATA/hvt/keep              # small final outputs worth keeping (~10 GB)
+
+# ---------------------------------------------------------------------------
+# Coverage matching (see README "Design choices").
+# Both children are downsampled to the same HiFi depth and all parents to the
+# same short-read depth, so differences between trios reflect the genomes,
+# not the data.
+# ---------------------------------------------------------------------------
+genome_size: 3.1g
+target_coverage:
+  hifi: 30
+  illumina: 23        # KSA001 mother has ~23x, the lowest parent in either trio
+downsample_seed: 42
+
+# ---------------------------------------------------------------------------
+# Truth / comparison assemblies (NCBI GenBank accessions, one per haplotype).
+# Downloaded with `datasets` so both trios are handled the same way.
+# ---------------------------------------------------------------------------
+references:
+  HG002:
+    paternal: GCA_018852605.3   # HG002 Q100 v1.1, paternal
+    maternal: GCA_018852615.3   # HG002 Q100 v1.1, maternal
+    q100_fasta_url: https://s3-us-west-2.amazonaws.com/human-pangenomics/T2T/HG002/assemblies/hg002v1.1.fasta.gz
+  KSA001:
+    paternal: GCA_037177555.1
+    maternal: GCA_037177635.1
+
+# Read units (one row per run / file pair): see config/units.tsv
+units: config/units.tsv
+
+# BioProjects queried by workflow/scripts/fetch_ena_manifest.py to help fill units.tsv
+bioprojects:
+  HG002: PRJNA1028149   # GIAB trio, PacBio Revio HiFi
+  KSA001: PRJNA891101   # Saudi trio, HiFi + ONT + Hi-C + Illumina

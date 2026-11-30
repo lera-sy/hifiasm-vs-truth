@@ -1,0 +1,59 @@
+"""hifiasm-vs-truth
+
+Part 1: assemble the HG002 trio with hifiasm and grade it against the HG002 Q100 genome.
+Part 2: run the identical pipeline on the KSA001 (Saudi) trio.
+
+This file currently implements Phase 0 (data staging); assembly and evaluation rules
+are added in later phases.
+"""
+import os
+
+import pandas as pd
+
+configfile: "config/config.yaml"
+
+
+def _expand_path(p):
+    """Expand $VARS in config paths; fail loudly if a variable is not set."""
+    out = os.path.expandvars(p)
+    if "$" in out:
+        raise ValueError(f"Unset environment variable in config path: {p}")
+    return out
+
+
+config["paths"] = {k: _expand_path(v) for k, v in config["paths"].items()}
+
+
+wildcard_constraints:
+    trio="[A-Za-z0-9]+",
+    role="child|father|mother",
+    hap="paternal|maternal",
+    unit="[A-Za-z0-9_.-]+",
+    read="R1|R2",
+
+
+RAW = config["paths"]["raw"]
+WORK = config["paths"]["work"]
+
+units = (
+    pd.read_csv(config["units"], sep="\t", comment="#", dtype=str)
+    .fillna("")
+    .set_index(["trio", "role", "unit"], drop=False)
+    .sort_index()
+)
+TRIOS = sorted(units["trio"].unique())
+
+
+include: "rules/common.smk"
+include: "rules/download.smk"
+include: "rules/downsample.smk"
+include: "rules/references.smk"
+
+
+rule all:
+    input:
+        expand(f"{WORK}/{{trio}}/reads/child.hifi.fq.gz", trio=TRIOS),
+        expand(f"{WORK}/{{trio}}/reads/{{role}}.illumina.{{read}}.fq.gz",
+               trio=TRIOS, role=["father", "mother"], read=["R1", "R2"]),
+        expand(f"{WORK}/{{trio}}/reference/{{hap}}.fa.gz.fai", trio=TRIOS, hap=["paternal", "maternal"]),
+        expand("results/qc/{trio}.read_stats.tsv", trio=TRIOS),

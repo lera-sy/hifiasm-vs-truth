@@ -1,0 +1,12 @@
+# One row per sequencing run. r2 is empty for HiFi.
+# Fill r1/r2 with the URLs printed by: python -I workflow/scripts/fetch_ena_manifest.py config/config.yaml
+# KSA001 parents are already known from the paper (Kulmanov et al. 2024, Sci Data):
+#   mother Illumina = SRR29122519, father Illumina = SRR29055922 — URLs still to be resolved via ENA.
+# HG002 parents (HG003/HG004) Illumina: precisionFDA Truth Challenge V2 ~35x FASTQs (doi:10.18434/mds2-2336).
+trio	role	platform	unit	r1	r2
+HG002	child	hifi	TODO	TODO
+HG002	father	illumina	TODO	TODO	TODO
+HG002	mother	illumina	TODO	TODO	TODO
+KSA001	child	hifi	TODO	TODO
+KSA001	father	illumina	SRR29055922	TODO	TODO
+KSA001	mother	illumina	SRR29122519	TODO	TODO

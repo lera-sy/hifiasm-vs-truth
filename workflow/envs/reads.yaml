@@ -1,0 +1,6 @@
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - rasusa>=2.0
+  - seqkit>=2.8

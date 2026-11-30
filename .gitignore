@@ -1,0 +1,11 @@
+.snakemake/
+logs/
+results/manifest/
+*.fq.gz
+*.fastq.gz
+*.fa.gz
+*.fai
+*.bam
+*.yak
+*.bin
+__pycache__/

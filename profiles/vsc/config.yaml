@@ -1,0 +1,28 @@
+# Snakemake (>=8) profile for VSC KU Leuven, using snakemake-executor-plugin-slurm.
+# Each rule becomes its own Slurm job; the controller itself runs as a small
+# long job (slurm/run_snakemake.slurm), so nothing depends on an open OnDemand
+# session or your laptop's SSH connection.
+#
+# Jobs are submitted to the cluster the controller runs on (submit the
+# controller with --clusters=wice or --clusters=mindwell).
+
+executor: slurm
+jobs: 40
+use-conda: true
+# conda-prefix is set in slurm/run_snakemake.slurm ($VSC_DATA), keeping $VSC_HOME (3 GB) free
+latency-wait: 120
+retries: 1
+rerun-incomplete: true
+keep-going: true
+printshellcmds: true
+
+default-resources:
+  slurm_account: lp_edu_large_omics
+  slurm_partition: batch
+  runtime: 120          # minutes
+  mem_mb: 4000
+
+# Per-rule overrides. Long downloads go to the *_long partition.
+set-resources:
+  download_read:
+    slurm_partition: batch_long
