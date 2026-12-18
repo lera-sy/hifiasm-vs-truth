@@ -43,11 +43,20 @@ units = (
 )
 TRIOS = sorted(units["trio"].unique())
 
+# Assembly modes: trio (parental k-mers), hifi_only (no extra data), hic (Hi-C phasing, no parents)
+MODES = ["trio", "hifi_only", "hic"]
+MODE_RE = "|".join(MODES)
+
 
 include: "rules/common.smk"
 include: "rules/download.smk"
 include: "rules/downsample.smk"
 include: "rules/references.smk"
+include: "rules/assembly.smk"
+include: "rules/evaluation.smk"
+include: "rules/truth.smk"
+include: "rules/strata.smk"
+include: "rules/strata_derived.smk"
 
 
 rule all:
@@ -57,3 +66,58 @@ rule all:
                trio=TRIOS, role=["father", "mother"], read=["R1", "R2"]),
         expand(f"{WORK}/{{trio}}/reference/{{hap}}.fa.gz.fai", trio=TRIOS, hap=["paternal", "maternal"]),
         expand("results/qc/{trio}.read_stats.tsv", trio=TRIOS),
+
+
+rule references:
+    """Shortcut target: only the four truth/comparison haplotypes."""
+    input:
+        expand(f"{WORK}/{{trio}}/reference/{{hap}}.fa.gz.fai", trio=TRIOS, hap=["paternal", "maternal"]),
+
+
+rule assemble:
+    """Phase 2 target: trio and HiFi-only assemblies (both haplotypes) for every trio."""
+    input:
+        expand(f"{WORK}/{{trio}}/assembly/{{mode}}.{{hap}}.fa.gz.fai",
+               trio=TRIOS, mode=MODES, hap=["hap1", "hap2"]),
+
+
+rule evaluate:
+    """Phase 3 target: contiguity, phasing (yak), Merqury QV/completeness, compleasm."""
+    input:
+        expand(f"{EVAL}/{{trio}}/contiguity.tsv", trio=TRIOS),
+        expand(f"{EVAL}/{{trio}}/{{mode}}.{{hap}}.trioeval.txt", trio=TRIOS, mode=MODES, hap=HAPS),
+        expand(f"{EVAL}/{{trio}}/merqury_{{mode}}/{{mode}}.qv", trio=TRIOS, mode=MODES),
+        expand(f"{EVAL}/{{trio}}/compleasm/{{mode}}.{{hap}}.summary.txt", trio=TRIOS, mode=MODES, hap=HAPS),
+
+
+rule truth:
+    """Phase 4 target: every assembly haplotype against both reference haplotypes."""
+    input:
+        expand(f"{TRUTH_RES}/{{trio}}/truth_comparison.tsv", trio=TRIOS),
+        expand(f"{TRUTH_RES}/{{trio}}/{{mode}}.{{hap}}_vs_{{ref}}.per_chrom.tsv",
+               trio=TRIOS, mode=MODES, hap=HAPS, ref=REF_HAPS),
+
+
+rule strata:
+    """Phase 5 target: gaps and differences per genomic stratum (trios with annotation)."""
+    input:
+        expand(f"{STRATA_RES}/{{trio}}/strata_summary.tsv", trio=STRATA_TRIOS),
+        expand(f"{STRATA_RES}/{{trio}}/{{mode}}.{{ref}}.windows_1mb.tsv",
+               trio=STRATA_TRIOS, mode=MODES, ref=REF_HAPS),
+
+
+rule strata_derived:
+    """Phase 5b target: strata from our own tracks, for every trio; HG002 is also
+    checked against its official tracks."""
+    input:
+        expand(f"{SD_RES}/{{trio}}/strata_summary.tsv", trio=TRIOS),
+        expand(f"{SD_RES}/{{trio}}/{{mode}}.{{ref}}.windows_1mb.tsv",
+               trio=TRIOS, mode=MODES, ref=REF_HAPS),
+        expand(f"{SD_RES}/{{trio}}/tracks_{{ref}}.summary.tsv", trio=TRIOS, ref=REF_HAPS),
+        expand(f"{SD_RES}/{{trio}}/validation_{{ref}}.tsv", trio=STRATA_TRIOS, ref=REF_HAPS),
+
+
+rule reference_phasing:
+    """Score the reference haplotypes' phasing with the parents' k-mers (yak trioeval)."""
+    input:
+        expand(f"{EVAL}/{{trio}}/reference.{{ref}}.trioeval.txt", trio=TRIOS, ref=REF_HAPS),

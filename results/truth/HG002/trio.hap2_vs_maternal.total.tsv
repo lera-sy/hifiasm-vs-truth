@@ -1,0 +1,2 @@
+label	truth_bp_hit	covered_bp	aligned_bp	identity	n_alignments	snv	indel	errors_per_mb
+HG002:trio.hap2_vs_maternal	3051529554	3022346985	3033659899	0.999526	693	17981	43457	20.33

@@ -1,0 +1,7 @@
+label	category	diffs	phasing_exact	phasing_exact_snv	phasing_share
+KSA001:hic:maternal	issues	1415	437	102	0.3088
+KSA001:hic:maternal	satellite	49136	19386	18576	0.3945
+KSA001:hic:maternal	segdup	26709	11706	6260	0.4383
+KSA001:hic:maternal	str	637	397	224	0.6232
+KSA001:hic:maternal	rest	53325	30214	14543	0.5666
+KSA001:hic:maternal	all_but_issues	129807	61703	39603	0.4753

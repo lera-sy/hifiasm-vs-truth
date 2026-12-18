@@ -1,12 +1,16 @@
 # One row per sequencing run. r2 is empty for HiFi.
-# Fill r1/r2 with the URLs printed by: python -I workflow/scripts/fetch_ena_manifest.py config/config.yaml
-# KSA001 parents are already known from the paper (Kulmanov et al. 2024, Sci Data):
-#   mother Illumina = SRR29122519, father Illumina = SRR29055922 — URLs still to be resolved via ENA.
-# HG002 parents (HG003/HG004) Illumina: precisionFDA Truth Challenge V2 ~35x FASTQs (doi:10.18434/mds2-2336).
+# Rows with an SRR/ERR accession as unit get their URLs from the ENA manifest:
+#   python -I workflow/scripts/fill_units.py config/units.tsv results/manifest/ena_runs.tsv
+# HG003/HG004 Illumina come from the precisionFDA Truth Challenge V2 (~35x, doi:10.18434/mds2-2336);
+# URLs filled in (NovaSeq PCR-free 35x, input_fastqs/ on data.nist.gov).
+# KSA001 HiFi (SRR21927833, 51x): ENA lists the model as "PacBio RS"; the read stats after download confirm it is HiFi.
 trio	role	platform	unit	r1	r2
-HG002	child	hifi	TODO	TODO
-HG002	father	illumina	TODO	TODO	TODO
-HG002	mother	illumina	TODO	TODO	TODO
-KSA001	child	hifi	TODO	TODO
-KSA001	father	illumina	SRR29055922	TODO	TODO
-KSA001	mother	illumina	SRR29122519	TODO	TODO
+HG002	child	hifi	SRR26402938	https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR264/038/SRR26402938/SRR26402938_subreads.fastq.gz	
+HG002	father	illumina	pfdav2_HG003	https://data.nist.gov/od/ds/ark:/88434/mds2-2336/input_fastqs/HG003.novaseq.pcr-free.35x.R1.fastq.gz	https://data.nist.gov/od/ds/ark:/88434/mds2-2336/input_fastqs/HG003.novaseq.pcr-free.35x.R2.fastq.gz
+HG002	mother	illumina	pfdav2_HG004	https://data.nist.gov/od/ds/ark:/88434/mds2-2336/input_fastqs/HG004.novaseq.pcr-free.35x.R1.fastq.gz	https://data.nist.gov/od/ds/ark:/88434/mds2-2336/input_fastqs/HG004.novaseq.pcr-free.35x.R2.fastq.gz
+KSA001	child	hifi	SRR21927833	https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR219/033/SRR21927833/SRR21927833_subreads.fastq.gz	
+KSA001	father	illumina	SRR29095922	https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR290/022/SRR29095922/SRR29095922_1.fastq.gz	https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR290/022/SRR29095922/SRR29095922_2.fastq.gz
+KSA001	mother	illumina	SRR29122519	https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR291/019/SRR29122519/SRR29122519_1.fastq.gz	https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR291/019/SRR29122519/SRR29122519_2.fastq.gz
+HG002	child	hic	hic_L001	https://s3-us-west-2.amazonaws.com/human-pangenomics/working/HPRC_PLUS/HG002/raw_data/hic/HG002.HiC_1_NovaSeq_1_S1_L001_R1_001.fastq.gz	https://s3-us-west-2.amazonaws.com/human-pangenomics/working/HPRC_PLUS/HG002/raw_data/hic/HG002.HiC_1_NovaSeq_1_S1_L001_R2_001.fastq.gz
+HG002	child	hic	hic_L002	https://s3-us-west-2.amazonaws.com/human-pangenomics/working/HPRC_PLUS/HG002/raw_data/hic/HG002.HiC_1_NovaSeq_1_S1_L002_R1_001.fastq.gz	https://s3-us-west-2.amazonaws.com/human-pangenomics/working/HPRC_PLUS/HG002/raw_data/hic/HG002.HiC_1_NovaSeq_1_S1_L002_R2_001.fastq.gz
+KSA001	child	hic	SRR29092487	https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR290/087/SRR29092487/SRR29092487_1.fastq.gz	https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR290/087/SRR29092487/SRR29092487_2.fastq.gz

@@ -1,0 +1,2 @@
+label	truth_bp_hit	covered_bp	aligned_bp	identity	n_alignments	snv	indel	errors_per_mb
+KSA001:hic.hap2_vs_paternal	3027341768	2951736073	3012893288	0.992963	8846	1757760	437908	743.9

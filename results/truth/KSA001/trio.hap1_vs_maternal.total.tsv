@@ -1,0 +1,2 @@
+label	truth_bp_hit	covered_bp	aligned_bp	identity	n_alignments	snv	indel	errors_per_mb
+KSA001:trio.hap1_vs_maternal	3022591332	2873868517	2968970230	0.987125	11558	2956412	676078	1264

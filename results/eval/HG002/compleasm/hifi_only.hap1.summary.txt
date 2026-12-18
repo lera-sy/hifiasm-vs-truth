@@ -1,0 +1,9 @@
+# compleasm version is: 0.2.10
+# The lineage dataset is: primates_odb12 (Creation date: 2026-05-22, number of genomes: 13, number of BUSCOs: 11834)
+## lineage: primates_odb12
+S:97.85%, 11580
+D:0.85%, 100
+F:0.03%, 4
+I:0.00%, 0
+M:1.27%, 150
+N:11834

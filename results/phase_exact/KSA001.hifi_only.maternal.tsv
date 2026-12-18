@@ -1,0 +1,7 @@
+label	category	diffs	phasing_exact	phasing_exact_snv	phasing_share
+KSA001:hifi_only:maternal	issues	1701	871	347	0.5121
+KSA001:hifi_only:maternal	satellite	73373	50376	47160	0.6866
+KSA001:hifi_only:maternal	segdup	347726	320155	255695	0.9207
+KSA001:hifi_only:maternal	str	13042	12356	7604	0.9474
+KSA001:hifi_only:maternal	rest	1176286	1153389	926275	0.9805
+KSA001:hifi_only:maternal	all_but_issues	1610427	1536276	1236734	0.9540

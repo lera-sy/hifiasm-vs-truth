@@ -1,0 +1,2 @@
+label	truth_bp_hit	covered_bp	aligned_bp	identity	n_alignments	snv	indel	errors_per_mb
+HG002:hifi_only.hap1_vs_maternal	3051529554	2907207558	2971429211	0.994214	8949	1386141	327346	589.4

@@ -12,7 +12,7 @@ rule download_read:
     conda:
         "../envs/download.yaml"
     resources:
-        runtime=24 * 60,
+        runtime=72 * 60,
         mem_mb=4000,
     threads: 4
     shell:
@@ -27,7 +27,15 @@ rule download_read:
               | bgzip -@ {threads} > "$tmp"
             ;;
           *.gz)
-            curl -fSL --retry 10 --retry-delay 30 -C - -o "$tmp" "{params.url}" 2>> {log}
+            # Big files (~100 GB) over a flaky connection: keep resuming from where the
+            # last attempt stopped (-C -) until curl finishes, up to 100 attempts.
+            for attempt in $(seq 1 100); do
+              if curl -fSL --retry 10 --retry-delay 30 --retry-all-errors -C - -o "$tmp" "{params.url}" 2>> {log}; then
+                break
+              fi
+              echo "[attempt $attempt] interrupted at $(stat -c %s "$tmp" 2>/dev/null || echo 0) bytes, resuming in 60 s" >> {log}
+              sleep 60
+            done
             gzip -t "$tmp"
             ;;
           *)

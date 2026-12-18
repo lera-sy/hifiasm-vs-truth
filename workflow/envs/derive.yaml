@@ -1,0 +1,8 @@
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - python>=3.10
+  - trf>=4.09
+  - samtools>=1.17
+  - htslib

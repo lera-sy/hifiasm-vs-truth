@@ -1,0 +1,32 @@
+== HG002.maternal
+mode  sites_scored  differences  share    diff_in_blocks  blocks  block_sites_median
+trio  2409063       7444         0.00309  5110            166     13
+hic   2399834       20016        0.00834  15897           445     8
+== HG002.paternal
+mode  sites_scored  differences  share    diff_in_blocks  blocks  block_sites_median
+trio  2394063       6486         0.00271  4521            177     15
+hic   2392172       14624        0.00611  11277           356     8
+== KSA001.maternal
+mode  sites_scored  differences  share    diff_in_blocks  blocks  block_sites_median
+trio  2624981       26117        0.00995  23330           576     15
+hic   2618155       21025        0.00803  17773           503     7
+== KSA001.paternal
+mode  sites_scored  differences  share    diff_in_blocks  blocks  block_sites_median
+trio  2634363       23768        0.00902  20753           469     16
+hic   2641817       24051        0.00910  20498           506     7
+== HG002.maternal
+mode_a  mode_b  blocks_a  overlapping_b  same_breakpoints  sites_in_a  sites_in_a_also_diff_in_b
+trio    hic     166       36             27                5110        1655
+hic     trio    445       36             27                15897       1755
+== HG002.paternal
+mode_a  mode_b  blocks_a  overlapping_b  same_breakpoints  sites_in_a  sites_in_a_also_diff_in_b
+trio    hic     177       48             40                4521        969
+hic     trio    356       48             40                11277       1074
+== KSA001.maternal
+mode_a  mode_b  blocks_a  overlapping_b  same_breakpoints  sites_in_a  sites_in_a_also_diff_in_b
+trio    hic     576       39             16                23330       9962
+hic     trio    503       45             16                17773       10101
+== KSA001.paternal
+mode_a  mode_b  blocks_a  overlapping_b  same_breakpoints  sites_in_a  sites_in_a_also_diff_in_b
+trio    hic     469       36             23                20753       9985
+hic     trio    506       43             23                20498       10055

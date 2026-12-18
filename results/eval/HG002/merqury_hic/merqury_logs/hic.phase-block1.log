@@ -1,0 +1,363 @@
+Usage: ./phase_block.sh <asm.fasta> <hap1.meryl> <hap2.meryl> <out>
+
+Found 1 command tree.
+
+PROCESSING TREE #1 using 59 threads.
+  opLessThan
+    mat.hapmer.meryl
+    print to (stdout)
+Detected k-mer size: 21
+
+  Get gaps
+Processing file hap1.fasta
+Into hap1.gaps
+Total number of gaps: 0
+Running time : 0 h 0 m 30 sec
+
+
+Generate haplotype marker sites bed
+
+
+Estimating memory usage for 'mat.hapmer.meryl'.
+
+ p         blocks   ent/blk             bits gigabytes (allowed: 195 GB)
+-- -------------- --------- ---------------- ---------
+15          32768         0     254079479410    29.579
+16          65536         0     254064001391    29.577
+17         131072         0     254050718828    29.575
+18         262144         0     254041761641    29.574
+19         524288         0     254041324134    29.574  (smallest)
+20        1048576         0     254057663843    29.576
+21        2097152         0     254107033696    29.582
+22        4194304         0     254221415261    29.595
+23        8388608         0     254463723098    29.623
+-- -------------- --------- ---------------- ---------
+         17739011 total kmers
+
+For 17739011 distinct 21-mers (with 19 bits used for indexing and 23 bits for tags):
+    0.002 GB memory for block indices -       524288 elements 25 bits wide)
+    0.001 GB memory for block lengths -       524288 elements 10 bits wide)
+    0.047 GB memory for kmer tags     -     17739011 elements 23 bits wide)
+    0.023 GB memory for kmer values   -     17739011 elements 11 bits wide)
+   29.502 GB memory for buffers
+   29.574 GB memory
+
+Estimating memory usage for 'pat.hapmer.meryl'.
+
+ p         blocks   ent/blk             bits gigabytes (allowed: 195 GB)
+-- -------------- --------- ---------------- ---------
+15          32768         0     254398473375    29.616
+16          65536         0     254375270870    29.613
+17         131072         0     254354263821    29.611
+18         262144         0     254337582148    29.609
+19         524288         0     254329420155    29.608  (smallest)
+20        1048576         0     254338035378    29.609
+21        2097152         0     254379680745    29.614
+22        4194304         0     254486337824    29.626
+23        8388608         0     254720921175    29.653
+-- -------------- --------- ---------------- ---------
+         25463497 total kmers
+
+For 25463497 distinct 21-mers (with 19 bits used for indexing and 23 bits for tags):
+    0.002 GB memory for block indices -       524288 elements 25 bits wide)
+    0.001 GB memory for block lengths -       524288 elements 10 bits wide)
+    0.068 GB memory for kmer tags     -     25463497 elements 23 bits wide)
+    0.036 GB memory for kmer values   -     25463497 elements 12 bits wide)
+   29.502 GB memory for buffers
+   29.608 GB memory
+
+Memory required:  59.182 GB
+Memory limit:     195.312 GB
+
+Loading kmers from 'mat.hapmer.meryl' into lookup table.
+
+ p         blocks   ent/blk             bits gigabytes (allowed: 195 GB)
+-- -------------- --------- ---------------- ---------
+15          32768         0     254079479410    29.579
+16          65536         0     254064001391    29.577
+17         131072         0     254050718828    29.575
+18         262144         0     254041761641    29.574
+19         524288         0     254041324134    29.574  (smallest)
+20        1048576         0     254057663843    29.576
+21        2097152         0     254107033696    29.582
+22        4194304         0     254221415261    29.595
+23        8388608         0     254463723098    29.623
+-- -------------- --------- ---------------- ---------
+         17739011 total kmers
+
+For 17739011 distinct 21-mers (with 19 bits used for indexing and 23 bits for tags):
+    0.002 GB memory for block indices -       524288 elements 25 bits wide)
+    0.001 GB memory for block lengths -       524288 elements 10 bits wide)
+    0.047 GB memory for kmer tags     -     17739011 elements 23 bits wide)
+    0.023 GB memory for kmer values   -     17739011 elements 11 bits wide)
+   29.502 GB memory for buffers
+   29.574 GB memory
+
+Counting size of buckets.
+
+
+Summing bucket sizes.
+  block indices are 25 bits wide -- sum lengths 17755139 (including 16128 empty pointers)
+  block lengths are 13 bits wide -- max length  5350
+
+Setting pointers.
+
+Will load 17739011 kmers.  Skipping 0 (too low) and 0 (too high) kmers.
+
+Allocating space for 17755139 kmer positions.
+  suffixes of  23 bits each ->    408368197 bits (  0.048 GB) in blocks of  32.000 MB
+  values   of  11 bits each ->    195306529 bits (  0.023 GB) in blocks of  32.000 MB
+
+Filling buckets.
+
+
+Loaded 17739011 kmers.  Skipped 0 (too low) and 0 (too high) kmers.
+
+Loading kmers from 'pat.hapmer.meryl' into lookup table.
+
+ p         blocks   ent/blk             bits gigabytes (allowed: 195 GB)
+-- -------------- --------- ---------------- ---------
+15          32768         0     254398473375    29.616
+16          65536         0     254375270870    29.613
+17         131072         0     254354263821    29.611
+18         262144         0     254337582148    29.609
+19         524288         0     254329420155    29.608  (smallest)
+20        1048576         0     254338035378    29.609
+21        2097152         0     254379680745    29.614
+22        4194304         0     254486337824    29.626
+23        8388608         0     254720921175    29.653
+-- -------------- --------- ---------------- ---------
+         25463497 total kmers
+
+For 25463497 distinct 21-mers (with 19 bits used for indexing and 23 bits for tags):
+    0.002 GB memory for block indices -       524288 elements 25 bits wide)
+    0.001 GB memory for block lengths -       524288 elements 10 bits wide)
+    0.068 GB memory for kmer tags     -     25463497 elements 23 bits wide)
+    0.036 GB memory for kmer values   -     25463497 elements 12 bits wide)
+   29.502 GB memory for buffers
+   29.608 GB memory
+
+Counting size of buckets.
+
+
+Summing bucket sizes.
+  block indices are 25 bits wide -- sum lengths 25479625 (including 16128 empty pointers)
+  block lengths are 13 bits wide -- max length  6485
+
+Setting pointers.
+
+Will load 25463497 kmers.  Skipping 0 (too low) and 0 (too high) kmers.
+
+Allocating space for 25479625 kmer positions.
+  suffixes of  23 bits each ->    586031375 bits (  0.068 GB) in blocks of  32.000 MB
+  values   of  12 bits each ->    305755500 bits (  0.036 GB) in blocks of  32.000 MB
+
+Filling buckets.
+
+
+Loaded 25463497 kmers.  Skipped 0 (too low) and 0 (too high) kmers.
+
+Opening inputs:
+  'hap1.fasta'
+
+Opening outputs:
+  '-'
+
+Bye!  (1 seconds to initialize and 127 seconds to compute)
+
+  -- Generating hic.hap1.mat.hapmer.wig
+
+Estimating memory usage for 'mat.hapmer.meryl'.
+
+ p         blocks   ent/blk             bits gigabytes (allowed: 195 GB)
+-- -------------- --------- ---------------- ---------
+15          32768         0     254079479410    29.579
+16          65536         0     254064001391    29.577
+17         131072         0     254050718828    29.575
+18         262144         0     254041761641    29.574
+19         524288         0     254041324134    29.574  (smallest)
+20        1048576         0     254057663843    29.576
+21        2097152         0     254107033696    29.582
+22        4194304         0     254221415261    29.595
+23        8388608         0     254463723098    29.623
+-- -------------- --------- ---------------- ---------
+         17739011 total kmers
+
+For 17739011 distinct 21-mers (with 19 bits used for indexing and 23 bits for tags):
+    0.002 GB memory for block indices -       524288 elements 25 bits wide)
+    0.001 GB memory for block lengths -       524288 elements 10 bits wide)
+    0.047 GB memory for kmer tags     -     17739011 elements 23 bits wide)
+    0.023 GB memory for kmer values   -     17739011 elements 11 bits wide)
+   29.502 GB memory for buffers
+   29.574 GB memory
+
+Memory required:  29.574 GB
+Memory limit:     195.312 GB
+
+Loading kmers from 'mat.hapmer.meryl' into lookup table.
+
+ p         blocks   ent/blk             bits gigabytes (allowed: 195 GB)
+-- -------------- --------- ---------------- ---------
+15          32768         0     254079479410    29.579
+16          65536         0     254064001391    29.577
+17         131072         0     254050718828    29.575
+18         262144         0     254041761641    29.574
+19         524288         0     254041324134    29.574  (smallest)
+20        1048576         0     254057663843    29.576
+21        2097152         0     254107033696    29.582
+22        4194304         0     254221415261    29.595
+23        8388608         0     254463723098    29.623
+-- -------------- --------- ---------------- ---------
+         17739011 total kmers
+
+For 17739011 distinct 21-mers (with 19 bits used for indexing and 23 bits for tags):
+    0.002 GB memory for block indices -       524288 elements 25 bits wide)
+    0.001 GB memory for block lengths -       524288 elements 10 bits wide)
+    0.047 GB memory for kmer tags     -     17739011 elements 23 bits wide)
+    0.023 GB memory for kmer values   -     17739011 elements 11 bits wide)
+   29.502 GB memory for buffers
+   29.574 GB memory
+
+Counting size of buckets.
+
+
+Summing bucket sizes.
+  block indices are 25 bits wide -- sum lengths 17755139 (including 16128 empty pointers)
+  block lengths are 13 bits wide -- max length  5350
+
+Setting pointers.
+
+Will load 17739011 kmers.  Skipping 0 (too low) and 0 (too high) kmers.
+
+Allocating space for 17755139 kmer positions.
+  suffixes of  23 bits each ->    408368197 bits (  0.048 GB) in blocks of  32.000 MB
+  values   of  11 bits each ->    195306529 bits (  0.023 GB) in blocks of  32.000 MB
+
+Filling buckets.
+
+
+Loaded 17739011 kmers.  Skipped 0 (too low) and 0 (too high) kmers.
+
+Opening inputs:
+  'hap1.fasta'
+
+Opening outputs:
+  '-'
+
+Bye!  (0 seconds to initialize and 51 seconds to compute)
+
+  -- Generating hic.hap1.pat.hapmer.wig
+
+Estimating memory usage for 'pat.hapmer.meryl'.
+
+ p         blocks   ent/blk             bits gigabytes (allowed: 195 GB)
+-- -------------- --------- ---------------- ---------
+15          32768         0     254398473375    29.616
+16          65536         0     254375270870    29.613
+17         131072         0     254354263821    29.611
+18         262144         0     254337582148    29.609
+19         524288         0     254329420155    29.608  (smallest)
+20        1048576         0     254338035378    29.609
+21        2097152         0     254379680745    29.614
+22        4194304         0     254486337824    29.626
+23        8388608         0     254720921175    29.653
+-- -------------- --------- ---------------- ---------
+         25463497 total kmers
+
+For 25463497 distinct 21-mers (with 19 bits used for indexing and 23 bits for tags):
+    0.002 GB memory for block indices -       524288 elements 25 bits wide)
+    0.001 GB memory for block lengths -       524288 elements 10 bits wide)
+    0.068 GB memory for kmer tags     -     25463497 elements 23 bits wide)
+    0.036 GB memory for kmer values   -     25463497 elements 12 bits wide)
+   29.502 GB memory for buffers
+   29.608 GB memory
+
+Memory required:  29.608 GB
+Memory limit:     195.312 GB
+
+Loading kmers from 'pat.hapmer.meryl' into lookup table.
+
+ p         blocks   ent/blk             bits gigabytes (allowed: 195 GB)
+-- -------------- --------- ---------------- ---------
+15          32768         0     254398473375    29.616
+16          65536         0     254375270870    29.613
+17         131072         0     254354263821    29.611
+18         262144         0     254337582148    29.609
+19         524288         0     254329420155    29.608  (smallest)
+20        1048576         0     254338035378    29.609
+21        2097152         0     254379680745    29.614
+22        4194304         0     254486337824    29.626
+23        8388608         0     254720921175    29.653
+-- -------------- --------- ---------------- ---------
+         25463497 total kmers
+
+For 25463497 distinct 21-mers (with 19 bits used for indexing and 23 bits for tags):
+    0.002 GB memory for block indices -       524288 elements 25 bits wide)
+    0.001 GB memory for block lengths -       524288 elements 10 bits wide)
+    0.068 GB memory for kmer tags     -     25463497 elements 23 bits wide)
+    0.036 GB memory for kmer values   -     25463497 elements 12 bits wide)
+   29.502 GB memory for buffers
+   29.608 GB memory
+
+Counting size of buckets.
+
+
+Summing bucket sizes.
+  block indices are 25 bits wide -- sum lengths 25479625 (including 16128 empty pointers)
+  block lengths are 13 bits wide -- max length  6485
+
+Setting pointers.
+
+Will load 25463497 kmers.  Skipping 0 (too low) and 0 (too high) kmers.
+
+Allocating space for 25479625 kmer positions.
+  suffixes of  23 bits each ->    586031375 bits (  0.068 GB) in blocks of  32.000 MB
+  values   of  12 bits each ->    305755500 bits (  0.036 GB) in blocks of  32.000 MB
+
+Filling buckets.
+
+
+Loaded 25463497 kmers.  Skipped 0 (too low) and 0 (too high) kmers.
+
+Opening inputs:
+  'hap1.fasta'
+
+Opening outputs:
+  '-'
+
+Bye!  (0 seconds to initialize and 58 seconds to compute)
+
+
+/data/leuven/381/vsc38158/conda-envs/hvt/b67c5a609bc0194e24aabca7e7764957_/share/merqury/trio/switch_error.sh hic.hap1.sort.bed hic.hap1 100 20000
+
+	java -jar -Xmx1g /data/leuven/381/vsc38158/conda-envs/hvt/b67c5a609bc0194e24aabca7e7764957_/share/merqury/trio/bedMerToPhaseBlock.jar hic.hap1.sort.bed hic.hap1.100_20000 100 20000 
+Processing file hic.hap1.sort.bed
+Found mat.hapmer and pat.hapmer as haplotypes.
+Running time : 0 h 0 m 53 sec
+
+
+
+java -jar -Xmx1g /data/leuven/381/vsc38158/conda-envs/hvt/b67c5a609bc0194e24aabca7e7764957_/share/merqury/eval/bedCalcN50.jar hic.hap1.100_20000.phased_block.bed | tail -n1 | awk -v out=hic.hap1.100_20000 -v swi="35170	24721781	0.142263%" '{print out"\t"$0"\tswi}' - >> hic.hap1.100_20000.phased_block.stats
+Processing file hic.hap1.100_20000.phased_block.bed
+Num. blocks:	1,116
+Genome covered bases:	2,825,073,208
+Min: 	22
+Avg. block size:	2,531,428
+N50:	10,932,104
+Longest block (contig) size:	59,174,678
+Running time : 0 h 0 m 0 sec
+
+
+Count mat.hapmer and pat.hapmer hap-mers per block to hic.hap1.100_20000.phased_block.counts
+No modules available..
+
+Rscript /data/leuven/381/vsc38158/conda-envs/hvt/b67c5a609bc0194e24aabca7e7764957_/share/merqury/plot/plot_blob.R -f hic.hap1.100_20000.phased_block.counts -o hic.hap1.100_20000.phased_block.blob
+Loading required package: argparse
+Loading required package: ggplot2
+Loading required package: scales
+[1] "mat.hapmer"
+[1] "pat.hapmer"
+Warning message:
+The `size` argument of `element_rect()` is deprecated as of ggplot2 3.4.0.
+ℹ Please use the `linewidth` argument instead. 
+

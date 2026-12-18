@@ -1,0 +1,1560 @@
+Usage: spectra-cn.sh [-c] <read.meryl> <asm1.fasta> [asm2.fasta] out-prefix
+	-c		: [OPTIONAL] input meryl databases are homopolymer compressed, while asm.fasta isn't
+	<read.meryl>	: Generated with meryl count from i.e. illumina wgs reads
+	<asm1.fasta>	: haplotype 1 assembly. gzipped or not
+	[asm2.fasta]	: haplotype 2 assembly. gzipped or not
+	<out-prefix>: output prefix. Required.
+		When only <asm1.fasta> is given, results will be generated in haploid mode.
+		When <asm2.fasta> is given, results will be generated for each asm1 asm2 haploid assembly and asm1+asm2 diploid assembly.
+
+
+Found 1 command tree.
+
+PROCESSING TREE #1 using 59 threads.
+  opLessThan
+    child.meryl
+    print to (stdout)
+Detected k-mer size 21
+
+No modules available..
+# Get solid k-mers
+Generate child.hist
+
+Found 1 command tree.
+
+java -jar -Xmx1g /data/leuven/381/vsc38158/conda-envs/hvt/b67c5a609bc0194e24aabca7e7764957_/share/merqury/eval/kmerHistToPloidyDepth.jar child.hist > child.hist.ploidy
+Processing file child.hist
+Start sampling here: 6, 3145174.0
+Estimated haploid peak here: 15, 2.6397824E7
+Next max here: 30, 1.22051578E8
+Stop sampling here: 51, 2823376.0
+Running time : 0 h 0 m 0 sec
+
+ploidy	depth	boundary
+0	0	6
+1	15	22
+2	30	51
+
+Filter out kmers <= 6
+
+meryl greater-than 6 output child.gt6.meryl child.meryl
+
+Found 1 command tree.
+
+PROCESSING TREE #1 using 59 threads.
+  opGreaterThan
+    threshold=6
+    child.meryl
+    output to child.gt6.meryl
+
+Cleaning up.
+
+Bye.
+
+Done: child.gt6.meryl
+=== Generate spectra-cn plots per assemblies and get QV, k-mer completeness ===
+
+# Generate meryl db for hap1
+
+Found 1 command tree.
+
+Counting 2744 (estimated) million canonical 21-mers from 1 input file:
+    sequence-file: hap1.fasta
+
+
+SIMPLE MODE
+-----------
+
+  21-mers
+    -> 4398046511104 entries for counts up to 65535.
+    -> 64 Tbits memory used
+
+  2878154389 input bases
+    -> expected max count of 11512617, needing 9 extra bits.
+    -> 36 Tbits memory used
+
+  12 TB memory needed
+
+
+COMPLEX MODE
+------------
+
+prefix     # of   struct   kmers/    segs/      min     data    total
+  bits   prefix   memory   prefix   prefix   memory   memory   memory
+------  -------  -------  -------  -------  -------  -------  -------
+     1     2  P    13 MB   686 MM   879 kS  8192  B  7035 MB  7049 MB
+     2     4  P    13 MB   343 MM   428 kS    16 kB  6863 MB  6877 MB
+     3     8  P    13 MB   171 MM   209 kS    32 kB  6692 MB  6705 MB
+     4    16  P    12 MB    85 MM   101 kS    64 kB  6521 MB  6534 MB
+     5    32  P    12 MB    42 MM    49 kS   128 kB  6351 MB  6364 MB
+     6    64  P    12 MB    21 MM    24 kS   256 kB  6177 MB  6189 MB
+     7   128  P    12 MB    10 MM    11 kS   512 kB  6006 MB  6018 MB
+     8   256  P    12 MB  5489 kM  5838  S  1024 kB  5838 MB  5850 MB
+     9   512  P    12 MB  2744 kM  2834  S  2048 kB  5668 MB  5680 MB
+    10  1024  P    13 MB  1372 kM  1373  S  4096 kB  5492 MB  5505 MB
+    11  2048  P    16 MB   686 kM   665  S  8192 kB  5320 MB  5336 MB
+    12  4096  P    22 MB   343 kM   322  S    16 MB  5152 MB  5174 MB
+    13  8192  P    35 MB   171 kM   156  S    32 MB  4992 MB  5027 MB
+    14    16 kP    60 MB    85 kM    76  S    64 MB  4864 MB  4924 MB
+    15    32 kP   110 MB    42 kM    37  S   128 MB  4736 MB  4846 MB
+    16    64 kP   211 MB    21 kM    18  S   256 MB  4608 MB  4819 MB  Best Value!
+    17   128 kP   413 MB    10 kM     9  S   512 MB  4608 MB  5021 MB
+    18   256 kP   818 MB  5490  M     5  S  1024 MB  5120 MB  5938 MB
+    19   512 kP  1624 MB  2745  M     2  S  2048 MB  4096 MB  5720 MB
+    20  1024 kP  3240 MB  1373  M     1  S  4096 MB  4096 MB  7336 MB
+    21  2048 kP  6480 MB   687  M     1  S  8192 MB  8192 MB    14 GB
+    22  4096 kP    12 GB   344  M     1  S    16 GB    16 GB    28 GB
+    23  8192 kP    25 GB   172  M     1  S    32 GB    32 GB    57 GB
+    24    16 MP    50 GB    86  M     1  S    64 GB    64 GB   114 GB
+    25    32 MP   101 GB    43  M     1  S   128 GB   128 GB   229 GB
+
+
+FINAL CONFIGURATION
+-------------------
+
+Estimated to require 9179 MB memory out of 195 GB allowed.
+Estimated to require 2 batches.
+
+Configured complex mode for 8.964 GB memory per batch, and up to 2 batches.
+
+Start counting with THREADED method.
+Used 0.911 GB / 194.852 GB to store      2097109 kmers; need 0.146 GB to sort       165822 kmers
+Used 0.968 GB / 194.852 GB to store     25165539 kmers; need 0.216 GB to sort       245395 kmers
+Used 0.982 GB / 194.852 GB to store     33554017 kmers; need 0.340 GB to sort       386288 kmers
+Used 1.023 GB / 194.852 GB to store     52428166 kmers; need 0.450 GB to sort       511740 kmers
+Used 1.108 GB / 194.852 GB to store     83885116 kmers; need 0.494 GB to sort       561941 kmers
+Used 1.221 GB / 194.852 GB to store    123730544 kmers; need 0.552 GB to sort       627823 kmers
+Used 1.270 GB / 194.852 GB to store    140507584 kmers; need 0.631 GB to sort       717659 kmers
+Used 1.350 GB / 194.852 GB to store    167770274 kmers; need 0.736 GB to sort       837637 kmers
+Used 1.430 GB / 194.852 GB to store    195032964 kmers; need 0.799 GB to sort       909025 kmers
+Used 1.511 GB / 194.852 GB to store    222295570 kmers; need 0.845 GB to sort       960647 kmers
+Used 1.591 GB / 194.852 GB to store    249558029 kmers; need 0.890 GB to sort      1012064 kmers
+Used 1.655 GB / 194.852 GB to store    270529308 kmers; need 0.954 GB to sort      1085041 kmers
+Used 1.705 GB / 194.852 GB to store    287306327 kmers; need 1.032 GB to sort      1173503 kmers
+Used 1.769 GB / 194.852 GB to store    308277627 kmers; need 1.098 GB to sort      1249175 kmers
+Used 1.840 GB / 194.852 GB to store    331346057 kmers; need 1.158 GB to sort      1316976 kmers
+Used 1.871 GB / 194.852 GB to store    341831707 kmers; need 1.256 GB to sort      1429162 kmers
+Used 1.992 GB / 194.852 GB to store    381677114 kmers; need 1.266 GB to sort      1440471 kmers
+Used 2.049 GB / 194.852 GB to store    400551263 kmers; need 1.340 GB to sort      1523659 kmers
+Used 2.132 GB / 194.852 GB to store    427813953 kmers; need 1.395 GB to sort      1587104 kmers
+Used 2.196 GB / 194.852 GB to store    448785253 kmers; need 1.496 GB to sort      1701208 kmers
+Used 2.298 GB / 194.852 GB to store    482339333 kmers; need 1.519 GB to sort      1728241 kmers
+Used 2.395 GB / 194.852 GB to store    513796031 kmers; need 1.553 GB to sort      1766529 kmers
+Used 2.453 GB / 194.852 GB to store    532670096 kmers; need 1.623 GB to sort      1846531 kmers
+Used 2.529 GB / 194.852 GB to store    557835656 kmers; need 1.792 GB to sort      2037743 kmers
+Used 2.631 GB / 194.852 GB to store    591389736 kmers; need 1.817 GB to sort      2067028 kmers
+Used 2.708 GB / 194.852 GB to store    616555233 kmers; need 1.867 GB to sort      2123380 kmers
+Used 2.786 GB / 194.852 GB to store    641720730 kmers; need 1.917 GB to sort      2180941 kmers
+Used 2.824 GB / 194.852 GB to store    654303510 kmers; need 2.010 GB to sort      2286375 kmers
+Used 2.895 GB / 194.852 GB to store    677371940 kmers; need 2.089 GB to sort      2376035 kmers
+Used 2.979 GB / 194.852 GB to store    704634609 kmers; need 2.132 GB to sort      2425396 kmers
+Used 3.076 GB / 194.852 GB to store    736091559 kmers; need 2.229 GB to sort      2535222 kmers
+Used 3.180 GB / 194.852 GB to store    769645639 kmers; need 2.264 GB to sort      2575051 kmers
+Used 3.269 GB / 194.852 GB to store    799005438 kmers; need 2.304 GB to sort      2620400 kmers
+Used 3.359 GB / 194.852 GB to store    828365195 kmers; need 2.341 GB to sort      2663202 kmers
+Used 3.379 GB / 194.852 GB to store    834656585 kmers; need 2.451 GB to sort      2787937 kmers
+Used 3.489 GB / 194.852 GB to store    870307564 kmers; need 2.509 GB to sort      2854256 kmers
+Used 3.579 GB / 194.852 GB to store    899667300 kmers; need 2.554 GB to sort      2905582 kmers
+Used 3.644 GB / 194.852 GB to store    920638558 kmers; need 2.635 GB to sort      2997079 kmers
+Used 3.728 GB / 194.852 GB to store    947901206 kmers; need 2.679 GB to sort      3047057 kmers
+Used 3.785 GB / 194.852 GB to store    966775376 kmers; need 2.748 GB to sort      3125636 kmers
+Used 3.862 GB / 194.852 GB to store    991940936 kmers; need 2.800 GB to sort      3184647 kmers
+Used 3.926 GB / 194.852 GB to store   1012912236 kmers; need 2.863 GB to sort      3256868 kmers
+Used 3.991 GB / 194.852 GB to store   1033883536 kmers; need 2.927 GB to sort      3328762 kmers
+Used 4.068 GB / 194.852 GB to store   1059049033 kmers; need 2.976 GB to sort      3385512 kmers
+Used 4.158 GB / 194.852 GB to store   1088408811 kmers; need 3.044 GB to sort      3461825 kmers
+Used 4.262 GB / 194.852 GB to store   1121962891 kmers; need 3.098 GB to sort      3523342 kmers
+Used 4.313 GB / 194.852 GB to store   1138739931 kmers; need 3.184 GB to sort      3621630 kmers
+Used 4.411 GB / 194.852 GB to store   1170196776 kmers; need 3.217 GB to sort      3659678 kmers
+Used 4.462 GB / 194.852 GB to store   1186973816 kmers; need 3.333 GB to sort      3790533 kmers
+Used 4.571 GB / 194.852 GB to store   1222624900 kmers; need 3.349 GB to sort      3809717 kmers
+Used 4.635 GB / 194.852 GB to store   1243596200 kmers; need 3.434 GB to sort      3905639 kmers
+Used 4.699 GB / 194.852 GB to store   1264567500 kmers; need 3.496 GB to sort      3976997 kmers
+Used 4.776 GB / 194.852 GB to store   1289733039 kmers; need 3.546 GB to sort      4033403 kmers
+Used 4.860 GB / 194.852 GB to store   1316995729 kmers; need 3.590 GB to sort      4083095 kmers
+Used 4.931 GB / 194.852 GB to store   1340064012 kmers; need 3.667 GB to sort      4171092 kmers
+Used 5.009 GB / 194.852 GB to store   1365229467 kmers; need 3.715 GB to sort      4225986 kmers
+Used 5.067 GB / 194.852 GB to store   1384103637 kmers; need 3.825 GB to sort      4350749 kmers
+Used 5.196 GB / 194.852 GB to store   1426045943 kmers; need 3.825 GB to sort      4350749 kmers
+Used 5.261 GB / 194.852 GB to store   1447017222 kmers; need 3.890 GB to sort      4424907 kmers
+Used 5.331 GB / 194.852 GB to store   1470085652 kmers; need 3.945 GB to sort      4487627 kmers
+Used 5.396 GB / 194.852 GB to store   1491056952 kmers; need 4.007 GB to sort      4558032 kmers
+Used 5.442 GB / 194.852 GB to store   1505736862 kmers; need 4.116 GB to sort      4681802 kmers
+Used 5.570 GB / 194.852 GB to store   1547679357 kmers; need 4.122 GB to sort      4688143 kmers
+Used 5.628 GB / 194.852 GB to store   1566553464 kmers; need 4.193 GB to sort      4769258 kmers
+Used 5.698 GB / 194.852 GB to store   1589621726 kmers; need 4.249 GB to sort      4832826 kmers
+Used 5.757 GB / 194.852 GB to store   1608495896 kmers; need 4.318 GB to sort      4911329 kmers
+Used 5.790 GB / 194.852 GB to store   1618981546 kmers; need 4.413 GB to sort      5019942 kmers
+Used 5.868 GB / 194.852 GB to store   1644147064 kmers; need 4.496 GB to sort      5114468 kmers
+Used 5.944 GB / 194.852 GB to store   1669312603 kmers; need 4.548 GB to sort      5172540 kmers
+Used 6.074 GB / 194.852 GB to store   1711254720 kmers; need 4.548 GB to sort      5172540 kmers
+Used 6.125 GB / 194.852 GB to store   1728031634 kmers; need 4.670 GB to sort      5311706 kmers
+Used 6.183 GB / 194.852 GB to store   1746905804 kmers; need 4.759 GB to sort      5412971 kmers
+Used 6.267 GB / 194.852 GB to store   1774168473 kmers; need 4.808 GB to sort      5469354 kmers
+Used 6.338 GB / 194.852 GB to store   1797236840 kmers; need 4.868 GB to sort      5536722 kmers
+Used 6.434 GB / 194.852 GB to store   1828693601 kmers; need 4.901 GB to sort      5575123 kmers
+Used 6.499 GB / 194.852 GB to store   1849664880 kmers; need 4.963 GB to sort      5645237 kmers
+Used 6.537 GB / 194.852 GB to store   1862247660 kmers; need 5.053 GB to sort      5747773 kmers
+Used 6.634 GB / 194.852 GB to store   1893704568 kmers; need 5.098 GB to sort      5799110 kmers
+Used 6.718 GB / 194.852 GB to store   1920967258 kmers; need 5.145 GB to sort      5852663 kmers
+Used 6.775 GB / 194.852 GB to store   1939841428 kmers; need 5.231 GB to sort      5950452 kmers
+Used 6.834 GB / 194.852 GB to store   1958715598 kmers; need 5.307 GB to sort      6036085 kmers
+Used 6.899 GB / 194.852 GB to store   1979686877 kmers; need 5.369 GB to sort      6106918 kmers
+Used 6.983 GB / 194.852 GB to store   2006949567 kmers; need 5.416 GB to sort      6160775 kmers
+Used 7.035 GB / 194.852 GB to store   2023726607 kmers; need 5.495 GB to sort      6250113 kmers
+Used 7.132 GB / 194.852 GB to store   2055183410 kmers; need 5.531 GB to sort      6291264 kmers
+Used 7.202 GB / 194.852 GB to store   2078251840 kmers; need 5.600 GB to sort      6369949 kmers
+Used 7.292 GB / 194.852 GB to store   2107611618 kmers; need 5.641 GB to sort      6416389 kmers
+Used 7.364 GB / 194.852 GB to store   2130679880 kmers; need 5.698 GB to sort      6480829 kmers
+Used 7.403 GB / 194.852 GB to store   2143262660 kmers; need 5.801 GB to sort      6598593 kmers
+Used 7.474 GB / 194.852 GB to store   2166331090 kmers; need 5.859 GB to sort      6663913 kmers
+Used 7.506 GB / 194.852 GB to store   2176816740 kmers; need 5.975 GB to sort      6795923 kmers
+Used 7.635 GB / 194.852 GB to store   2218759130 kmers; need 5.975 GB to sort      6795923 kmers
+Used 7.725 GB / 194.852 GB to store   2248118908 kmers; need 6.057 GB to sort      6888990 kmers
+Used 7.758 GB / 194.852 GB to store   2258604558 kmers; need 6.157 GB to sort      7003118 kmers
+Used 7.855 GB / 194.852 GB to store   2290061445 kmers; need 6.190 GB to sort      7040932 kmers
+Used 7.970 GB / 194.852 GB to store   2327809764 kmers; need 6.216 GB to sort      7070605 kmers
+Used 8.002 GB / 194.852 GB to store   2338295414 kmers; need 6.311 GB to sort      7178626 kmers
+Used 8.022 GB / 194.852 GB to store   2344586804 kmers; need 6.431 GB to sort      7315009 kmers
+Used 8.152 GB / 194.852 GB to store   2386529236 kmers; need 6.431 GB to sort      7315009 kmers
+Used 8.242 GB / 194.852 GB to store   2415889014 kmers; need 6.468 GB to sort      7356472 kmers
+Used 8.274 GB / 194.852 GB to store   2426374664 kmers; need 6.577 GB to sort      7480419 kmers
+Used 8.357 GB / 194.852 GB to store   2453637354 kmers; need 6.638 GB to sort      7550055 kmers
+Used 8.377 GB / 194.852 GB to store   2459928744 kmers; need 6.777 GB to sort      7707867 kmers
+Used 8.467 GB / 194.852 GB to store   2489288396 kmers; need 6.813 GB to sort      7749223 kmers
+Used 8.551 GB / 194.852 GB to store   2516551023 kmers; need 6.862 GB to sort      7805287 kmers
+Used 8.629 GB / 194.852 GB to store   2541716499 kmers; need 6.914 GB to sort      7863966 kmers
+Used 8.668 GB / 194.852 GB to store   2554299258 kmers; need 7.029 GB to sort      7995314 kmers
+Used 8.764 GB / 194.852 GB to store   2585755998 kmers; need 7.072 GB to sort      8043821 kmers
+Used 8.803 GB / 194.852 GB to store   2598338778 kmers; need 7.170 GB to sort      8155016 kmers
+Used 8.893 GB / 194.852 GB to store   2627698451 kmers; need 7.221 GB to sort      8213426 kmers
+Used 8.952 GB / 194.852 GB to store   2646572558 kmers; need 7.303 GB to sort      8306959 kmers
+Used 9.029 GB / 194.852 GB to store   2671738013 kmers; need 7.357 GB to sort      8367739 kmers
+Used 9.107 GB / 194.852 GB to store   2696903468 kmers; need 7.472 GB to sort      8499340 kmers
+Used 9.199 GB / 194.852 GB to store   2726263246 kmers; need 7.557 GB to sort      8595536 kmers
+Used 9.270 GB / 194.852 GB to store   2749331613 kmers; need 7.618 GB to sort      8664942 kmers
+Used 9.366 GB / 194.852 GB to store   2780788290 kmers; need 7.650 GB to sort      8701363 kmers
+Used 9.470 GB / 194.852 GB to store   2814342076 kmers; need 7.685 GB to sort      8740995 kmers
+Used 9.591 GB / 194.852 GB to store   2854186349 kmers; need 7.692 GB to sort      8749371 kmers
+
+Input complete.  Writing results to 'hap1.meryl', using 59 threads.
+finishIteration()--
+
+Finished counting.
+
+Cleaning up.
+
+Bye.
+
+# Collect read counts per asm copies
+# Read only
+
+Found 1 command tree.
+
+PROCESSING TREE #1 using 59 threads.
+  opDifference
+    child.meryl
+    hap1.meryl
+    output to read.k21.hap1.0.meryl
+
+Cleaning up.
+
+Bye.
+
+Found 1 command tree.
+# Copy 1 ~ 4
+Copy = 1 ..
+
+Found 1 command tree.
+
+PROCESSING TREE #1 using 59 threads.
+  opIntersect
+    child.meryl
+    opEqualTo
+      threshold=1
+      hap1.meryl
+    output to read.k21.hap1.1.meryl
+
+Cleaning up.
+
+Bye.
+
+Found 1 command tree.
+
+Copy = 2 ..
+
+Found 1 command tree.
+
+PROCESSING TREE #1 using 59 threads.
+  opIntersect
+    child.meryl
+    opEqualTo
+      threshold=2
+      hap1.meryl
+    output to read.k21.hap1.2.meryl
+
+Cleaning up.
+
+Bye.
+
+Found 1 command tree.
+
+Copy = 3 ..
+
+Found 1 command tree.
+
+PROCESSING TREE #1 using 59 threads.
+  opIntersect
+    child.meryl
+    opEqualTo
+      threshold=3
+      hap1.meryl
+    output to read.k21.hap1.3.meryl
+
+Cleaning up.
+
+Bye.
+
+Found 1 command tree.
+
+Copy = 4 ..
+
+Found 1 command tree.
+
+PROCESSING TREE #1 using 59 threads.
+  opIntersect
+    child.meryl
+    opEqualTo
+      threshold=4
+      hap1.meryl
+    output to read.k21.hap1.4.meryl
+
+Cleaning up.
+
+Bye.
+
+Found 1 command tree.
+
+Copy >4 ..
+
+Found 1 command tree.
+
+PROCESSING TREE #1 using 59 threads.
+  opIntersect
+    child.meryl
+    opGreaterThan
+      threshold=4
+      hap1.meryl
+    output to read.k21.hap1.gt4.meryl
+
+Cleaning up.
+
+Bye.
+
+Found 1 command tree.
+
+# Copy numbers in k-mers found only in asm
+
+Found 1 command tree.
+
+PROCESSING TREE #1 using 59 threads.
+  opDifference
+    hap1.meryl
+    child.meryl
+    output to hap1.0.meryl
+
+Cleaning up.
+
+Bye.
+
+Found 1 command tree.
+
+Found 1 command tree.
+
+# Plot hic.hap1.spectra-cn.hist
+  Rscript /data/leuven/381/vsc38158/conda-envs/hvt/b67c5a609bc0194e24aabca7e7764957_/share/merqury/plot/plot_spectra_cn.R -f hic.hap1.spectra-cn.hist -o hic.hap1.spectra-cn -z hic.hap1.only.hist
+Loading required package: argparse
+Loading required package: ggplot2
+Loading required package: scales
+[1] "x_max: 75"
+[1] "y_max: 133806647.7"
+[1] "## Line graph"
+[1] "## Area under the curve filled"
+[1] "## Stacked"
+Warning messages:
+1: The `size` argument of `element_rect()` is deprecated as of ggplot2 3.4.0.
+ℹ Please use the `linewidth` argument instead. 
+2: Using `size` aesthetic for lines was deprecated in ggplot2 3.4.0.
+ℹ Please use `linewidth` instead. 
+
+# QV statistics
+
+Found 1 command tree.
+
+Found 1 command tree.
+
+# Per seq QV statistics
+
+Estimating memory usage for 'hap1.0.meryl/'.
+
+ p         blocks   ent/blk             bits gigabytes (allowed: 195 GB)
+-- -------------- --------- ---------------- ---------
+ 6             64         0     253403264556    29.500
+ 7            128         0     253403263130    29.500  (smallest)
+ 8            256         0     253403265160    29.500
+ 9            512         0     253403273974    29.500
+10           1024         0     253403296100    29.500
+11           2048         0     253403344338    29.500
+-- -------------- --------- ---------------- ---------
+             5010 total kmers
+
+For 5010 distinct 21-mers (with 7 bits used for indexing and 35 bits for tags):
+    0.000 GB memory for block indices -          128 elements 15 bits wide)
+    0.000 GB memory for block lengths -          128 elements 10 bits wide)
+    0.000 GB memory for kmer tags     -         5010 elements 35 bits wide)
+    0.000 GB memory for kmer values   -         5010 elements  2 bits wide)
+   29.500 GB memory for buffers
+   29.500 GB memory
+
+Memory required:  29.500 GB
+Memory limit:     195.312 GB
+
+Loading kmers from 'hap1.0.meryl/' into lookup table.
+
+ p         blocks   ent/blk             bits gigabytes (allowed: 195 GB)
+-- -------------- --------- ---------------- ---------
+ 6             64         0     253403264556    29.500
+ 7            128         0     253403263130    29.500  (smallest)
+ 8            256         0     253403265160    29.500
+ 9            512         0     253403273974    29.500
+10           1024         0     253403296100    29.500
+11           2048         0     253403344338    29.500
+-- -------------- --------- ---------------- ---------
+             5010 total kmers
+
+For 5010 distinct 21-mers (with 7 bits used for indexing and 35 bits for tags):
+    0.000 GB memory for block indices -          128 elements 15 bits wide)
+    0.000 GB memory for block lengths -          128 elements 10 bits wide)
+    0.000 GB memory for kmer tags     -         5010 elements 35 bits wide)
+    0.000 GB memory for kmer values   -         5010 elements  2 bits wide)
+   29.500 GB memory for buffers
+   29.500 GB memory
+
+Counting size of buckets.
+
+
+Summing bucket sizes.
+  block indices are 15 bits wide -- sum lengths 21138 (including 16128 empty pointers)
+  block lengths are 8 bits wide -- max length  133
+
+Setting pointers.
+
+Will load 5010 kmers.  Skipping 0 (too low) and 0 (too high) kmers.
+
+Allocating space for 21138 kmer positions.
+  suffixes of  35 bits each ->       739830 bits (  0.000 GB) in blocks of  32.000 MB
+  values   of   2 bits each ->        42276 bits (  0.000 GB) in blocks of  32.000 MB
+
+Filling buckets.
+
+
+Loaded 5010 kmers.  Skipped 0 (too low) and 0 (too high) kmers.
+
+Opening inputs:
+  'hap1.fasta'
+
+Opening outputs:
+  '-'
+
+Bye!  (0 seconds to initialize and 39 seconds to compute)
+
+# k-mer completeness (recoveray rate) with solid k-mers for hap1 with > 6 counts
+
+Found 1 command tree.
+
+PROCESSING TREE #1 using 59 threads.
+  opIntersect
+    hap1.meryl
+    child.gt6.meryl
+    output to hap1.solid.meryl
+
+Cleaning up.
+
+Bye.
+
+Found 1 command tree.
+
+Found 1 command tree.
+
+# Generate hap1_only.wig
+
+Estimating memory usage for 'hap1.0.meryl'.
+
+ p         blocks   ent/blk             bits gigabytes (allowed: 195 GB)
+-- -------------- --------- ---------------- ---------
+ 6             64         0     253403264556    29.500
+ 7            128         0     253403263130    29.500  (smallest)
+ 8            256         0     253403265160    29.500
+ 9            512         0     253403273974    29.500
+10           1024         0     253403296100    29.500
+11           2048         0     253403344338    29.500
+-- -------------- --------- ---------------- ---------
+             5010 total kmers
+
+For 5010 distinct 21-mers (with 7 bits used for indexing and 35 bits for tags):
+    0.000 GB memory for block indices -          128 elements 15 bits wide)
+    0.000 GB memory for block lengths -          128 elements 10 bits wide)
+    0.000 GB memory for kmer tags     -         5010 elements 35 bits wide)
+    0.000 GB memory for kmer values   -         5010 elements  2 bits wide)
+   29.500 GB memory for buffers
+   29.500 GB memory
+
+Memory required:  29.500 GB
+Memory limit:     195.312 GB
+
+Loading kmers from 'hap1.0.meryl' into lookup table.
+
+ p         blocks   ent/blk             bits gigabytes (allowed: 195 GB)
+-- -------------- --------- ---------------- ---------
+ 6             64         0     253403264556    29.500
+ 7            128         0     253403263130    29.500  (smallest)
+ 8            256         0     253403265160    29.500
+ 9            512         0     253403273974    29.500
+10           1024         0     253403296100    29.500
+11           2048         0     253403344338    29.500
+-- -------------- --------- ---------------- ---------
+             5010 total kmers
+
+For 5010 distinct 21-mers (with 7 bits used for indexing and 35 bits for tags):
+    0.000 GB memory for block indices -          128 elements 15 bits wide)
+    0.000 GB memory for block lengths -          128 elements 10 bits wide)
+    0.000 GB memory for kmer tags     -         5010 elements 35 bits wide)
+    0.000 GB memory for kmer values   -         5010 elements  2 bits wide)
+   29.500 GB memory for buffers
+   29.500 GB memory
+
+Counting size of buckets.
+
+
+Summing bucket sizes.
+  block indices are 15 bits wide -- sum lengths 21138 (including 16128 empty pointers)
+  block lengths are 8 bits wide -- max length  133
+
+Setting pointers.
+
+Will load 5010 kmers.  Skipping 0 (too low) and 0 (too high) kmers.
+
+Allocating space for 21138 kmer positions.
+  suffixes of  35 bits each ->       739830 bits (  0.000 GB) in blocks of  32.000 MB
+  values   of   2 bits each ->        42276 bits (  0.000 GB) in blocks of  32.000 MB
+
+Filling buckets.
+
+
+Loaded 5010 kmers.  Skipped 0 (too low) and 0 (too high) kmers.
+
+Opening inputs:
+  'hap1.fasta'
+
+Opening outputs:
+  '-'
+
+Bye!  (0 seconds to initialize and 39 seconds to compute)
+
+Estimating memory usage for 'hap1.0.meryl'.
+
+ p         blocks   ent/blk             bits gigabytes (allowed: 195 GB)
+-- -------------- --------- ---------------- ---------
+ 6             64         0     253403264556    29.500
+ 7            128         0     253403263130    29.500  (smallest)
+ 8            256         0     253403265160    29.500
+ 9            512         0     253403273974    29.500
+10           1024         0     253403296100    29.500
+11           2048         0     253403344338    29.500
+-- -------------- --------- ---------------- ---------
+             5010 total kmers
+
+For 5010 distinct 21-mers (with 7 bits used for indexing and 35 bits for tags):
+    0.000 GB memory for block indices -          128 elements 15 bits wide)
+    0.000 GB memory for block lengths -          128 elements 10 bits wide)
+    0.000 GB memory for kmer tags     -         5010 elements 35 bits wide)
+    0.000 GB memory for kmer values   -         5010 elements  2 bits wide)
+   29.500 GB memory for buffers
+   29.500 GB memory
+
+Memory required:  29.500 GB
+Memory limit:     195.312 GB
+
+Loading kmers from 'hap1.0.meryl' into lookup table.
+
+ p         blocks   ent/blk             bits gigabytes (allowed: 195 GB)
+-- -------------- --------- ---------------- ---------
+ 6             64         0     253403264556    29.500
+ 7            128         0     253403263130    29.500  (smallest)
+ 8            256         0     253403265160    29.500
+ 9            512         0     253403273974    29.500
+10           1024         0     253403296100    29.500
+11           2048         0     253403344338    29.500
+-- -------------- --------- ---------------- ---------
+             5010 total kmers
+
+For 5010 distinct 21-mers (with 7 bits used for indexing and 35 bits for tags):
+    0.000 GB memory for block indices -          128 elements 15 bits wide)
+    0.000 GB memory for block lengths -          128 elements 10 bits wide)
+    0.000 GB memory for kmer tags     -         5010 elements 35 bits wide)
+    0.000 GB memory for kmer values   -         5010 elements  2 bits wide)
+   29.500 GB memory for buffers
+   29.500 GB memory
+
+Counting size of buckets.
+
+
+Summing bucket sizes.
+  block indices are 15 bits wide -- sum lengths 21138 (including 16128 empty pointers)
+  block lengths are 8 bits wide -- max length  133
+
+Setting pointers.
+
+Will load 5010 kmers.  Skipping 0 (too low) and 0 (too high) kmers.
+
+Allocating space for 21138 kmer positions.
+  suffixes of  35 bits each ->       739830 bits (  0.000 GB) in blocks of  32.000 MB
+  values   of   2 bits each ->        42276 bits (  0.000 GB) in blocks of  32.000 MB
+
+Filling buckets.
+
+
+Loaded 5010 kmers.  Skipped 0 (too low) and 0 (too high) kmers.
+
+Opening inputs:
+  'hap1.fasta'
+
+Opening outputs:
+  '-'
+
+Bye!  (0 seconds to initialize and 39 seconds to compute)
+hap1_only.wig generated.
+
+# Generate meryl db for hap2
+
+Found 1 command tree.
+
+Counting 2964 (estimated) million canonical 21-mers from 1 input file:
+    sequence-file: hap2.fasta
+
+
+SIMPLE MODE
+-----------
+
+  21-mers
+    -> 4398046511104 entries for counts up to 65535.
+    -> 64 Tbits memory used
+
+  3108036885 input bases
+    -> expected max count of 12432147, needing 9 extra bits.
+    -> 36 Tbits memory used
+
+  12 TB memory needed
+
+
+COMPLEX MODE
+------------
+
+prefix     # of   struct   kmers/    segs/      min     data    total
+  bits   prefix   memory   prefix   prefix   memory   memory   memory
+------  -------  -------  -------  -------  -------  -------  -------
+     1     2  P    14 MB   741 MM   949 kS  8192  B  7597 MB  7612 MB
+     2     4  P    14 MB   370 MM   463 kS    16 kB  7411 MB  7426 MB
+     3     8  P    14 MB   185 MM   225 kS    32 kB  7226 MB  7240 MB
+     4    16  P    13 MB    92 MM   110 kS    64 kB  7042 MB  7056 MB
+     5    32  P    13 MB    46 MM    53 kS   128 kB  6859 MB  6872 MB
+     6    64  P    13 MB    23 MM    26 kS   256 kB  6671 MB  6684 MB
+     7   128  P    13 MB    11 MM    12 kS   512 kB  6485 MB  6498 MB
+     8   256  P    13 MB  5928 kM  6304  S  1024 kB  6304 MB  6317 MB
+     9   512  P    13 MB  2964 kM  3060  S  2048 kB  6120 MB  6133 MB
+    10  1024  P    14 MB  1482 kM  1483  S  4096 kB  5932 MB  5946 MB
+    11  2048  P    17 MB   741 kM   718  S  8192 kB  5744 MB  5761 MB
+    12  4096  P    23 MB   370 kM   348  S    16 MB  5568 MB  5591 MB
+    13  8192  P    35 MB   185 kM   169  S    32 MB  5408 MB  5443 MB
+    14    16 kP    60 MB    92 kM    82  S    64 MB  5248 MB  5308 MB
+    15    32 kP   111 MB    46 kM    40  S   128 MB  5120 MB  5231 MB
+    16    64 kP   211 MB    23 kM    19  S   256 MB  4864 MB  5075 MB  Best Value!
+    17   128 kP   414 MB    11 kM    10  S   512 MB  5120 MB  5534 MB
+    18   256 kP   818 MB  5929  M     5  S  1024 MB  5120 MB  5938 MB
+    19   512 kP  1628 MB  2965  M     3  S  2048 MB  6144 MB  7772 MB
+    20  1024 kP  3240 MB  1483  M     1  S  4096 MB  4096 MB  7336 MB
+    21  2048 kP  6480 MB   742  M     1  S  8192 MB  8192 MB    14 GB
+    22  4096 kP    12 GB   371  M     1  S    16 GB    16 GB    28 GB
+    23  8192 kP    25 GB   186  M     1  S    32 GB    32 GB    57 GB
+    24    16 MP    50 GB    93  M     1  S    64 GB    64 GB   114 GB
+    25    32 MP   101 GB    47  M     1  S   128 GB   128 GB   229 GB
+
+
+FINAL CONFIGURATION
+-------------------
+
+Estimated to require 9949 MB memory out of 195 GB allowed.
+Estimated to require 2 batches.
+
+Configured complex mode for 9.716 GB memory per batch, and up to 2 batches.
+
+Start counting with THREADED method.
+Used 0.910 GB / 194.852 GB to store      2097088 kmers; need 0.188 GB to sort       214272 kmers
+Used 0.979 GB / 194.852 GB to store     31456845 kmers; need 0.247 GB to sort       280546 kmers
+Used 1.001 GB / 194.852 GB to store     41942474 kmers; need 0.369 GB to sort       419620 kmers
+Used 1.058 GB / 194.852 GB to store     65010862 kmers; need 0.457 GB to sort       520199 kmers
+Used 1.158 GB / 194.852 GB to store    100662072 kmers; need 0.488 GB to sort       555638 kmers
+Used 1.212 GB / 194.852 GB to store    119536242 kmers; need 0.562 GB to sort       639079 kmers
+Used 1.236 GB / 194.852 GB to store    127924762 kmers; need 0.665 GB to sort       756856 kmers
+Used 1.351 GB / 194.852 GB to store    167770169 kmers; need 0.677 GB to sort       769633 kmers
+Used 1.399 GB / 194.852 GB to store    184547020 kmers; need 0.757 GB to sort       860879 kmers
+Used 1.480 GB / 194.852 GB to store    211809647 kmers; need 0.807 GB to sort       917412 kmers
+Used 1.560 GB / 194.852 GB to store    239072295 kmers; need 0.929 GB to sort      1056569 kmers
+Used 1.641 GB / 194.852 GB to store    266334985 kmers; need 0.973 GB to sort      1107121 kmers
+Used 1.718 GB / 194.852 GB to store    291500545 kmers; need 1.061 GB to sort      1206873 kmers
+Used 1.806 GB / 194.852 GB to store    320860344 kmers; need 1.106 GB to sort      1258405 kmers
+Used 1.857 GB / 194.852 GB to store    337637384 kmers; need 1.182 GB to sort      1344157 kmers
+Used 1.915 GB / 194.852 GB to store    356511554 kmers; need 1.264 GB to sort      1437489 kmers
+Used 2.023 GB / 194.852 GB to store    392162701 kmers; need 1.286 GB to sort      1462189 kmers
+Used 2.087 GB / 194.852 GB to store    413133917 kmers; need 1.382 GB to sort      1572223 kmers
+Used 2.157 GB / 194.852 GB to store    436202347 kmers; need 1.441 GB to sort      1638666 kmers
+Used 2.222 GB / 194.852 GB to store    457173500 kmers; need 1.526 GB to sort      1736055 kmers
+Used 2.344 GB / 194.852 GB to store    497018970 kmers; need 1.534 GB to sort      1744699 kmers
+Used 2.394 GB / 194.852 GB to store    513796010 kmers; need 1.633 GB to sort      1857967 kmers
+Used 2.497 GB / 194.852 GB to store    547350090 kmers; need 1.658 GB to sort      1886347 kmers
+Used 2.555 GB / 194.852 GB to store    566224239 kmers; need 1.727 GB to sort      1963977 kmers
+Used 2.639 GB / 194.852 GB to store    593486929 kmers; need 1.773 GB to sort      2017086 kmers
+Used 2.747 GB / 194.852 GB to store    629137950 kmers; need 1.792 GB to sort      2038314 kmers
+Used 2.773 GB / 194.852 GB to store    637526470 kmers; need 1.912 GB to sort      2174666 kmers
+Used 2.850 GB / 194.852 GB to store    662692030 kmers; need 1.961 GB to sort      2230215 kmers
+Used 2.953 GB / 194.852 GB to store    696246110 kmers; need 2.024 GB to sort      2302029 kmers
+Used 3.030 GB / 194.852 GB to store    721411670 kmers; need 2.076 GB to sort      2361379 kmers
+Used 3.094 GB / 194.852 GB to store    742382970 kmers; need 2.173 GB to sort      2472158 kmers
+Used 3.179 GB / 194.852 GB to store    769645555 kmers; need 2.256 GB to sort      2566185 kmers
+Used 3.245 GB / 194.852 GB to store    790616855 kmers; need 2.321 GB to sort      2640091 kmers
+Used 3.334 GB / 194.852 GB to store    819976675 kmers; need 2.370 GB to sort      2695244 kmers
+Used 3.398 GB / 194.852 GB to store    840947849 kmers; need 2.434 GB to sort      2768353 kmers
+Used 3.449 GB / 194.852 GB to store    857724805 kmers; need 2.516 GB to sort      2861434 kmers
+Used 3.527 GB / 194.852 GB to store    882890365 kmers; need 2.567 GB to sort      2919793 kmers
+Used 3.617 GB / 194.852 GB to store    912250185 kmers; need 2.607 GB to sort      2964873 kmers
+Used 3.720 GB / 194.852 GB to store    945804244 kmers; need 2.654 GB to sort      3019017 kmers
+Used 3.804 GB / 194.852 GB to store    973066934 kmers; need 2.698 GB to sort      3069366 kmers
+Used 3.876 GB / 194.852 GB to store    996135322 kmers; need 2.758 GB to sort      3136626 kmers
+Used 3.958 GB / 194.852 GB to store   1023397949 kmers; need 2.914 GB to sort      3314352 kmers
+Used 3.991 GB / 194.852 GB to store   1033883578 kmers; need 3.229 GB to sort      3673030 kmers
+Used 4.055 GB / 194.852 GB to store   1054854878 kmers; need 3.292 GB to sort      3744961 kmers
+Used 4.184 GB / 194.852 GB to store   1096797373 kmers; need 3.292 GB to sort      3744961 kmers
+Used 4.280 GB / 194.852 GB to store   1128254239 kmers; need 3.324 GB to sort      3781403 kmers
+Used 4.402 GB / 194.852 GB to store   1168099604 kmers; need 3.328 GB to sort      3785486 kmers
+Used 4.524 GB / 194.852 GB to store   1207945032 kmers; need 3.331 GB to sort      3789363 kmers
+Used 4.649 GB / 194.852 GB to store   1247790481 kmers; need 3.333 GB to sort      3791158 kmers
+Used 4.713 GB / 194.852 GB to store   1268761718 kmers; need 3.398 GB to sort      3864554 kmers
+Used 4.739 GB / 194.852 GB to store   1277150196 kmers; need 3.505 GB to sort      3987187 kmers
+Used 4.860 GB / 194.852 GB to store   1316995666 kmers; need 3.537 GB to sort      4022811 kmers
+Used 4.938 GB / 194.852 GB to store   1342161226 kmers; need 3.590 GB to sort      4083613 kmers
+Used 4.996 GB / 194.852 GB to store   1361035375 kmers; need 3.658 GB to sort      4160954 kmers
+Used 5.100 GB / 194.852 GB to store   1394589350 kmers; need 3.718 GB to sort      4228451 kmers
+Used 5.169 GB / 194.852 GB to store   1417657780 kmers; need 3.804 GB to sort      4326880 kmers
+Used 5.267 GB / 194.852 GB to store   1449114730 kmers; need 3.839 GB to sort      4366835 kmers
+Used 5.306 GB / 194.852 GB to store   1461697510 kmers; need 3.931 GB to sort      4471424 kmers
+Used 5.428 GB / 194.852 GB to store   1501542644 kmers; need 3.934 GB to sort      4474860 kmers
+Used 5.486 GB / 194.852 GB to store   1520416793 kmers; need 4.002 GB to sort      4551755 kmers
+Used 5.531 GB / 194.852 GB to store   1535096682 kmers; need 4.083 GB to sort      4644626 kmers
+Used 5.646 GB / 194.852 GB to store   1572844875 kmers; need 4.098 GB to sort      4661060 kmers
+Used 5.704 GB / 194.852 GB to store   1591718940 kmers; need 4.166 GB to sort      4738667 kmers
+Used 5.782 GB / 194.852 GB to store   1616884500 kmers; need 4.219 GB to sort      4799163 kmers
+Used 5.873 GB / 194.852 GB to store   1646244194 kmers; need 4.285 GB to sort      4874489 kmers
+Used 5.957 GB / 194.852 GB to store   1673506863 kmers; need 4.328 GB to sort      4923357 kmers
+Used 6.035 GB / 194.852 GB to store   1698672402 kmers; need 4.445 GB to sort      5055849 kmers
+Used 6.145 GB / 194.852 GB to store   1734323423 kmers; need 4.466 GB to sort      5079763 kmers
+Used 6.158 GB / 194.852 GB to store   1738517683 kmers; need 4.579 GB to sort      5208298 kmers
+Used 6.222 GB / 194.852 GB to store   1759488983 kmers; need 4.652 GB to sort      5291621 kmers
+Used 6.306 GB / 194.852 GB to store   1786751673 kmers; need 4.709 GB to sort      5355699 kmers
+Used 6.416 GB / 194.852 GB to store   1822402883 kmers; need 4.725 GB to sort      5373843 kmers
+Used 6.467 GB / 194.852 GB to store   1839179923 kmers; need 4.803 GB to sort      5462895 kmers
+Used 6.557 GB / 194.852 GB to store   1868539638 kmers; need 4.842 GB to sort      5507456 kmers
+Used 6.621 GB / 194.852 GB to store   1889510917 kmers; need 4.931 GB to sort      5608949 kmers
+Used 6.680 GB / 194.852 GB to store   1908384793 kmers; need 5.060 GB to sort      5755100 kmers
+Used 6.808 GB / 194.852 GB to store   1950327372 kmers; need 5.060 GB to sort      5755100 kmers
+Used 6.925 GB / 194.852 GB to store   1988075712 kmers; need 5.106 GB to sort      5807306 kmers
+Used 6.989 GB / 194.852 GB to store   2009046886 kmers; need 5.189 GB to sort      5902483 kmers
+Used 7.041 GB / 194.852 GB to store   2025823905 kmers; need 5.269 GB to sort      5993349 kmers
+Used 7.093 GB / 194.852 GB to store   2042600924 kmers; need 5.344 GB to sort      6078676 kmers
+Used 7.215 GB / 194.852 GB to store   2082446352 kmers; need 5.360 GB to sort      6097074 kmers
+Used 7.300 GB / 194.852 GB to store   2109708874 kmers; need 5.412 GB to sort      6156251 kmers
+Used 7.383 GB / 194.852 GB to store   2136971543 kmers; need 5.483 GB to sort      6236126 kmers
+Used 7.434 GB / 194.852 GB to store   2153748583 kmers; need 5.557 GB to sort      6321176 kmers
+Used 7.486 GB / 194.852 GB to store   2170525623 kmers; need 5.632 GB to sort      6406261 kmers
+Used 7.557 GB / 194.852 GB to store   2193594053 kmers; need 5.694 GB to sort      6476274 kmers
+Used 7.634 GB / 194.852 GB to store   2218759613 kmers; need 5.759 GB to sort      6550386 kmers
+Used 7.737 GB / 194.852 GB to store   2252313609 kmers; need 5.812 GB to sort      6610381 kmers
+Used 7.835 GB / 194.852 GB to store   2283770307 kmers; need 5.923 GB to sort      6737024 kmers
+Used 7.912 GB / 194.852 GB to store   2308935825 kmers; need 5.974 GB to sort      6795583 kmers
+Used 8.022 GB / 194.852 GB to store   2344586804 kmers; need 5.993 GB to sort      6817112 kmers
+Used 8.073 GB / 194.852 GB to store   2361363844 kmers; need 6.083 GB to sort      6918562 kmers
+Used 8.164 GB / 194.852 GB to store   2390723643 kmers; need 6.206 GB to sort      7059494 kmers
+Used 8.267 GB / 194.852 GB to store   2424277702 kmers; need 6.234 GB to sort      7090739 kmers
+Used 8.319 GB / 194.852 GB to store   2441054742 kmers; need 6.312 GB to sort      7179748 kmers
+Used 8.338 GB / 194.852 GB to store   2447346132 kmers; need 6.424 GB to sort      7306786 kmers
+Used 8.468 GB / 194.852 GB to store   2489288480 kmers; need 6.424 GB to sort      7306786 kmers
+Used 8.532 GB / 194.852 GB to store   2510259738 kmers; need 6.578 GB to sort      7481836 kmers
+Used 8.590 GB / 194.852 GB to store   2529133908 kmers; need 6.663 GB to sort      7579240 kmers
+Used 8.674 GB / 194.852 GB to store   2556396598 kmers; need 6.805 GB to sort      7740023 kmers
+Used 8.804 GB / 194.852 GB to store   2598338736 kmers; need 6.805 GB to sort      7740023 kmers
+Used 8.887 GB / 194.852 GB to store   2625601216 kmers; need 6.850 GB to sort      7791302 kmers
+Used 8.926 GB / 194.852 GB to store   2638183996 kmers; need 6.985 GB to sort      7945146 kmers
+Used 9.023 GB / 194.852 GB to store   2669640757 kmers; need 7.017 GB to sort      7980959 kmers
+Used 9.062 GB / 194.852 GB to store   2682223516 kmers; need 7.132 GB to sort      8111689 kmers
+Used 9.172 GB / 194.852 GB to store   2717874621 kmers; need 7.148 GB to sort      8130904 kmers
+Used 9.224 GB / 194.852 GB to store   2734651493 kmers; need 7.273 GB to sort      8272927 kmers
+Used 9.321 GB / 194.852 GB to store   2766108359 kmers; need 7.304 GB to sort      8307650 kmers
+Used 9.373 GB / 194.852 GB to store   2782885357 kmers; need 7.422 GB to sort      8442615 kmers
+Used 9.431 GB / 194.852 GB to store   2801759527 kmers; need 7.490 GB to sort      8519021 kmers
+Used 9.489 GB / 194.852 GB to store   2820633697 kmers; need 7.611 GB to sort      8656789 kmers
+Used 9.611 GB / 194.852 GB to store   2860478894 kmers; need 7.681 GB to sort      8736896 kmers
+Used 9.662 GB / 194.852 GB to store   2877255850 kmers; need 7.761 GB to sort      8827828 kmers
+Used 9.754 GB / 194.852 GB to store   2906615502 kmers; need 7.807 GB to sort      8880375 kmers
+Used 9.804 GB / 194.852 GB to store   2923392542 kmers; need 7.923 GB to sort      9011821 kmers
+Used 9.921 GB / 194.852 GB to store   2961140210 kmers; need 7.936 GB to sort      9027178 kmers
+Used 9.979 GB / 194.852 GB to store   2980014191 kmers; need 8.007 GB to sort      9107322 kmers
+Used 10.089 GB / 194.852 GB to store   3015665128 kmers; need 8.022 GB to sort      9124698 kmers
+Used 10.179 GB / 194.852 GB to store   3045024948 kmers; need 8.063 GB to sort      9171177 kmers
+Used 10.302 GB / 194.852 GB to store   3084870334 kmers; need 8.067 GB to sort      9176234 kmers
+
+Input complete.  Writing results to 'hap2.meryl', using 59 threads.
+finishIteration()--
+
+Finished counting.
+
+Cleaning up.
+
+Bye.
+
+# Collect read counts per asm copies
+# Read only
+
+Found 1 command tree.
+
+PROCESSING TREE #1 using 59 threads.
+  opDifference
+    child.meryl
+    hap2.meryl
+    output to read.k21.hap2.0.meryl
+
+Cleaning up.
+
+Bye.
+
+Found 1 command tree.
+# Copy 1 ~ 4
+Copy = 1 ..
+
+Found 1 command tree.
+
+PROCESSING TREE #1 using 59 threads.
+  opIntersect
+    child.meryl
+    opEqualTo
+      threshold=1
+      hap2.meryl
+    output to read.k21.hap2.1.meryl
+
+Cleaning up.
+
+Bye.
+
+Found 1 command tree.
+
+Copy = 2 ..
+
+Found 1 command tree.
+
+PROCESSING TREE #1 using 59 threads.
+  opIntersect
+    child.meryl
+    opEqualTo
+      threshold=2
+      hap2.meryl
+    output to read.k21.hap2.2.meryl
+
+Cleaning up.
+
+Bye.
+
+Found 1 command tree.
+
+Copy = 3 ..
+
+Found 1 command tree.
+
+PROCESSING TREE #1 using 59 threads.
+  opIntersect
+    child.meryl
+    opEqualTo
+      threshold=3
+      hap2.meryl
+    output to read.k21.hap2.3.meryl
+
+Cleaning up.
+
+Bye.
+
+Found 1 command tree.
+
+Copy = 4 ..
+
+Found 1 command tree.
+
+PROCESSING TREE #1 using 59 threads.
+  opIntersect
+    child.meryl
+    opEqualTo
+      threshold=4
+      hap2.meryl
+    output to read.k21.hap2.4.meryl
+
+Cleaning up.
+
+Bye.
+
+Found 1 command tree.
+
+Copy >4 ..
+
+Found 1 command tree.
+
+PROCESSING TREE #1 using 59 threads.
+  opIntersect
+    child.meryl
+    opGreaterThan
+      threshold=4
+      hap2.meryl
+    output to read.k21.hap2.gt4.meryl
+
+Cleaning up.
+
+Bye.
+
+Found 1 command tree.
+
+# Copy numbers in k-mers found only in asm
+
+Found 1 command tree.
+
+PROCESSING TREE #1 using 59 threads.
+  opDifference
+    hap2.meryl
+    child.meryl
+    output to hap2.0.meryl
+
+Cleaning up.
+
+Bye.
+
+Found 1 command tree.
+
+Found 1 command tree.
+
+# Plot hic.hap2.spectra-cn.hist
+  Rscript /data/leuven/381/vsc38158/conda-envs/hvt/b67c5a609bc0194e24aabca7e7764957_/share/merqury/plot/plot_spectra_cn.R -f hic.hap2.spectra-cn.hist -o hic.hap2.spectra-cn -z hic.hap2.only.hist
+Loading required package: argparse
+Loading required package: ggplot2
+Loading required package: scales
+[1] "x_max: 75"
+[1] "y_max: 133846637.1"
+[1] "## Line graph"
+[1] "## Area under the curve filled"
+[1] "## Stacked"
+Warning messages:
+1: The `size` argument of `element_rect()` is deprecated as of ggplot2 3.4.0.
+ℹ Please use the `linewidth` argument instead. 
+2: Using `size` aesthetic for lines was deprecated in ggplot2 3.4.0.
+ℹ Please use `linewidth` instead. 
+
+# QV statistics
+
+Found 1 command tree.
+
+Found 1 command tree.
+
+# Per seq QV statistics
+
+Estimating memory usage for 'hap2.0.meryl/'.
+
+ p         blocks   ent/blk             bits gigabytes (allowed: 195 GB)
+-- -------------- --------- ---------------- ---------
+ 6             64         0     253403250838    29.500
+ 7            128         0     253403249773    29.500  (smallest)
+ 8            256         0     253403252164    29.500
+ 9            512         0     253403261339    29.500
+10           1024         0     253403283826    29.500
+11           2048         0     253403332425    29.500
+-- -------------- --------- ---------------- ---------
+             4649 total kmers
+
+For 4649 distinct 21-mers (with 7 bits used for indexing and 35 bits for tags):
+    0.000 GB memory for block indices -          128 elements 15 bits wide)
+    0.000 GB memory for block lengths -          128 elements 10 bits wide)
+    0.000 GB memory for kmer tags     -         4649 elements 35 bits wide)
+    0.000 GB memory for kmer values   -         4649 elements  2 bits wide)
+   29.500 GB memory for buffers
+   29.500 GB memory
+
+Memory required:  29.500 GB
+Memory limit:     195.312 GB
+
+Loading kmers from 'hap2.0.meryl/' into lookup table.
+
+ p         blocks   ent/blk             bits gigabytes (allowed: 195 GB)
+-- -------------- --------- ---------------- ---------
+ 6             64         0     253403250838    29.500
+ 7            128         0     253403249773    29.500  (smallest)
+ 8            256         0     253403252164    29.500
+ 9            512         0     253403261339    29.500
+10           1024         0     253403283826    29.500
+11           2048         0     253403332425    29.500
+-- -------------- --------- ---------------- ---------
+             4649 total kmers
+
+For 4649 distinct 21-mers (with 7 bits used for indexing and 35 bits for tags):
+    0.000 GB memory for block indices -          128 elements 15 bits wide)
+    0.000 GB memory for block lengths -          128 elements 10 bits wide)
+    0.000 GB memory for kmer tags     -         4649 elements 35 bits wide)
+    0.000 GB memory for kmer values   -         4649 elements  2 bits wide)
+   29.500 GB memory for buffers
+   29.500 GB memory
+
+Counting size of buckets.
+
+
+Summing bucket sizes.
+  block indices are 15 bits wide -- sum lengths 20777 (including 16128 empty pointers)
+  block lengths are 8 bits wide -- max length  139
+
+Setting pointers.
+
+Will load 4649 kmers.  Skipping 0 (too low) and 0 (too high) kmers.
+
+Allocating space for 20777 kmer positions.
+  suffixes of  35 bits each ->       727195 bits (  0.000 GB) in blocks of  32.000 MB
+  values   of   2 bits each ->        41554 bits (  0.000 GB) in blocks of  32.000 MB
+
+Filling buckets.
+
+
+Loaded 4649 kmers.  Skipped 0 (too low) and 0 (too high) kmers.
+
+Opening inputs:
+  'hap2.fasta'
+
+Opening outputs:
+  '-'
+
+Bye!  (0 seconds to initialize and 42 seconds to compute)
+
+# k-mer completeness (recoveray rate) with solid k-mers for hap2 with > 6 counts
+
+Found 1 command tree.
+
+PROCESSING TREE #1 using 59 threads.
+  opIntersect
+    hap2.meryl
+    child.gt6.meryl
+    output to hap2.solid.meryl
+
+Cleaning up.
+
+Bye.
+
+Found 1 command tree.
+
+Found 1 command tree.
+
+# Generate hap2_only.wig
+
+Estimating memory usage for 'hap2.0.meryl'.
+
+ p         blocks   ent/blk             bits gigabytes (allowed: 195 GB)
+-- -------------- --------- ---------------- ---------
+ 6             64         0     253403250838    29.500
+ 7            128         0     253403249773    29.500  (smallest)
+ 8            256         0     253403252164    29.500
+ 9            512         0     253403261339    29.500
+10           1024         0     253403283826    29.500
+11           2048         0     253403332425    29.500
+-- -------------- --------- ---------------- ---------
+             4649 total kmers
+
+For 4649 distinct 21-mers (with 7 bits used for indexing and 35 bits for tags):
+    0.000 GB memory for block indices -          128 elements 15 bits wide)
+    0.000 GB memory for block lengths -          128 elements 10 bits wide)
+    0.000 GB memory for kmer tags     -         4649 elements 35 bits wide)
+    0.000 GB memory for kmer values   -         4649 elements  2 bits wide)
+   29.500 GB memory for buffers
+   29.500 GB memory
+
+Memory required:  29.500 GB
+Memory limit:     195.312 GB
+
+Loading kmers from 'hap2.0.meryl' into lookup table.
+
+ p         blocks   ent/blk             bits gigabytes (allowed: 195 GB)
+-- -------------- --------- ---------------- ---------
+ 6             64         0     253403250838    29.500
+ 7            128         0     253403249773    29.500  (smallest)
+ 8            256         0     253403252164    29.500
+ 9            512         0     253403261339    29.500
+10           1024         0     253403283826    29.500
+11           2048         0     253403332425    29.500
+-- -------------- --------- ---------------- ---------
+             4649 total kmers
+
+For 4649 distinct 21-mers (with 7 bits used for indexing and 35 bits for tags):
+    0.000 GB memory for block indices -          128 elements 15 bits wide)
+    0.000 GB memory for block lengths -          128 elements 10 bits wide)
+    0.000 GB memory for kmer tags     -         4649 elements 35 bits wide)
+    0.000 GB memory for kmer values   -         4649 elements  2 bits wide)
+   29.500 GB memory for buffers
+   29.500 GB memory
+
+Counting size of buckets.
+
+
+Summing bucket sizes.
+  block indices are 15 bits wide -- sum lengths 20777 (including 16128 empty pointers)
+  block lengths are 8 bits wide -- max length  139
+
+Setting pointers.
+
+Will load 4649 kmers.  Skipping 0 (too low) and 0 (too high) kmers.
+
+Allocating space for 20777 kmer positions.
+  suffixes of  35 bits each ->       727195 bits (  0.000 GB) in blocks of  32.000 MB
+  values   of   2 bits each ->        41554 bits (  0.000 GB) in blocks of  32.000 MB
+
+Filling buckets.
+
+
+Loaded 4649 kmers.  Skipped 0 (too low) and 0 (too high) kmers.
+
+Opening inputs:
+  'hap2.fasta'
+
+Opening outputs:
+  '-'
+
+Bye!  (0 seconds to initialize and 45 seconds to compute)
+
+Estimating memory usage for 'hap2.0.meryl'.
+
+ p         blocks   ent/blk             bits gigabytes (allowed: 195 GB)
+-- -------------- --------- ---------------- ---------
+ 6             64         0     253403250838    29.500
+ 7            128         0     253403249773    29.500  (smallest)
+ 8            256         0     253403252164    29.500
+ 9            512         0     253403261339    29.500
+10           1024         0     253403283826    29.500
+11           2048         0     253403332425    29.500
+-- -------------- --------- ---------------- ---------
+             4649 total kmers
+
+For 4649 distinct 21-mers (with 7 bits used for indexing and 35 bits for tags):
+    0.000 GB memory for block indices -          128 elements 15 bits wide)
+    0.000 GB memory for block lengths -          128 elements 10 bits wide)
+    0.000 GB memory for kmer tags     -         4649 elements 35 bits wide)
+    0.000 GB memory for kmer values   -         4649 elements  2 bits wide)
+   29.500 GB memory for buffers
+   29.500 GB memory
+
+Memory required:  29.500 GB
+Memory limit:     195.312 GB
+
+Loading kmers from 'hap2.0.meryl' into lookup table.
+
+ p         blocks   ent/blk             bits gigabytes (allowed: 195 GB)
+-- -------------- --------- ---------------- ---------
+ 6             64         0     253403250838    29.500
+ 7            128         0     253403249773    29.500  (smallest)
+ 8            256         0     253403252164    29.500
+ 9            512         0     253403261339    29.500
+10           1024         0     253403283826    29.500
+11           2048         0     253403332425    29.500
+-- -------------- --------- ---------------- ---------
+             4649 total kmers
+
+For 4649 distinct 21-mers (with 7 bits used for indexing and 35 bits for tags):
+    0.000 GB memory for block indices -          128 elements 15 bits wide)
+    0.000 GB memory for block lengths -          128 elements 10 bits wide)
+    0.000 GB memory for kmer tags     -         4649 elements 35 bits wide)
+    0.000 GB memory for kmer values   -         4649 elements  2 bits wide)
+   29.500 GB memory for buffers
+   29.500 GB memory
+
+Counting size of buckets.
+
+
+Summing bucket sizes.
+  block indices are 15 bits wide -- sum lengths 20777 (including 16128 empty pointers)
+  block lengths are 8 bits wide -- max length  139
+
+Setting pointers.
+
+Will load 4649 kmers.  Skipping 0 (too low) and 0 (too high) kmers.
+
+Allocating space for 20777 kmer positions.
+  suffixes of  35 bits each ->       727195 bits (  0.000 GB) in blocks of  32.000 MB
+  values   of   2 bits each ->        41554 bits (  0.000 GB) in blocks of  32.000 MB
+
+Filling buckets.
+
+
+Loaded 4649 kmers.  Skipped 0 (too low) and 0 (too high) kmers.
+
+Opening inputs:
+  'hap2.fasta'
+
+Opening outputs:
+  '-'
+
+Bye!  (0 seconds to initialize and 42 seconds to compute)
+hap2_only.wig generated.
+
+# Union-sum: hap1 + hap2 + shared kmer counts (asm)
+
+Found 1 command tree.
+
+PROCESSING TREE #1 using 59 threads.
+  opUnionSum
+    hap1.meryl
+    hap2.meryl
+    output to hap1_hap2_union.meryl
+
+Cleaning up.
+
+Bye.
+
+# k-mer completeness (recovery rate) with solid k-mers for both assemblies with > 6 counts
+
+Found 1 command tree.
+
+PROCESSING TREE #1 using 59 threads.
+  opIntersect
+    hap1_hap2_union.meryl
+    child.gt6.meryl
+    output to hap1_hap2.solid.meryl
+
+Cleaning up.
+
+Bye.
+
+Found 1 command tree.
+
+Found 1 command tree.
+
+# 0-counts in the asm; only seen in the reads
+
+Found 1 command tree.
+
+PROCESSING TREE #1 using 59 threads.
+  opDifference
+    child.meryl
+    hap1_hap2_union.meryl
+    output to read.k21.0.meryl
+
+Cleaning up.
+
+Bye.
+
+
+# Generate hic.spectra-cn.hist for combined hap1.fasta and hap2.fasta:
+"Is my diploid assembly having k-mers in expected copy numbers?"
+
+
+Found 1 command tree.
+Copy = 1 ..
+
+Found 1 command tree.
+
+PROCESSING TREE #1 using 59 threads.
+  opIntersect
+    child.meryl
+    opEqualTo
+      threshold=1
+      hap1_hap2_union.meryl
+    output to read.k21.1.meryl
+
+Cleaning up.
+
+Bye.
+
+Found 1 command tree.
+
+Copy = 1 ..
+
+Found 1 command tree.
+
+PROCESSING TREE #1 using 59 threads.
+  opIntersect
+    child.meryl
+    opEqualTo
+      threshold=2
+      hap1_hap2_union.meryl
+    output to read.k21.2.meryl
+
+Cleaning up.
+
+Bye.
+
+Found 1 command tree.
+
+Copy = 1 ..
+
+Found 1 command tree.
+
+PROCESSING TREE #1 using 59 threads.
+  opIntersect
+    child.meryl
+    opEqualTo
+      threshold=3
+      hap1_hap2_union.meryl
+    output to read.k21.3.meryl
+
+Cleaning up.
+
+Bye.
+
+Found 1 command tree.
+
+Copy = 1 ..
+
+Found 1 command tree.
+
+PROCESSING TREE #1 using 59 threads.
+  opIntersect
+    child.meryl
+    opEqualTo
+      threshold=4
+      hap1_hap2_union.meryl
+    output to read.k21.4.meryl
+
+Cleaning up.
+
+Bye.
+
+Found 1 command tree.
+
+Copy >4 ..
+
+Found 1 command tree.
+
+PROCESSING TREE #1 using 59 threads.
+  opIntersect
+    child.meryl
+    opGreaterThan
+      threshold=4
+      hap1_hap2_union.meryl
+    output to read.k21.gt4.meryl
+
+Cleaning up.
+
+Bye.
+
+Found 1 command tree.
+
+# Count k-mers only seen in the assemblies, not in the reads
+
+Found 1 command tree.
+
+PROCESSING TREE #1 using 59 threads.
+  opDifference
+    hap1_hap2_union.meryl
+    child.meryl
+    output to hap1_or_hap2.0.meryl
+
+Cleaning up.
+
+Bye.
+
+Found 1 command tree.
+
+PROCESSING TREE #1 using 59 threads.
+  opIntersect
+    hap1.0.meryl
+    hap2.0.meryl
+    output to hap1_and_hap2.0.meryl
+
+Cleaning up.
+
+Bye.
+
+Found 1 command tree.
+
+PROCESSING TREE #1 using 59 threads.
+  opDifference
+    hap1.0.meryl
+    hap2.0.meryl
+    output to hap1.0.only.meryl
+
+Cleaning up.
+
+Bye.
+
+Found 1 command tree.
+
+PROCESSING TREE #1 using 59 threads.
+  opDifference
+    hap2.0.meryl
+    hap1.0.meryl
+    output to hap2.0.only.meryl
+
+Cleaning up.
+
+Bye.
+
+# Get asm only for spectra-cn
+
+Found 1 command tree.
+
+Found 1 command tree.
+
+# Get asm only for spectra-asm
+
+Found 1 command tree.
+
+Found 1 command tree.
+
+Found 1 command tree.
+
+# Plot hic.spectra-cn.hist
+Rscript /data/leuven/381/vsc38158/conda-envs/hvt/b67c5a609bc0194e24aabca7e7764957_/share/merqury/plot/plot_spectra_cn.R -f hic.spectra-cn.hist -o hic.spectra-cn -z hic.only.hist
+Loading required package: argparse
+Loading required package: ggplot2
+Loading required package: scales
+[1] "x_max: 75"
+[1] "y_max: 133882173.7"
+[1] "## Line graph"
+[1] "## Area under the curve filled"
+[1] "## Stacked"
+Warning messages:
+1: The `size` argument of `element_rect()` is deprecated as of ggplot2 3.4.0.
+ℹ Please use the `linewidth` argument instead. 
+2: Using `size` aesthetic for lines was deprecated in ggplot2 3.4.0.
+ℹ Please use `linewidth` instead. 
+
+# QV
+
+Found 1 command tree.
+
+Found 1 command tree.
+
+=== Generate spectra-asm.hist for combined hap1.fasta and hap2.fasta ===
+"Is the assembled distinct portion bigger in one of the two assemblies?"
+# Get hap1 / hap2 / shared kmers
+
+Found 1 command tree.
+
+PROCESSING TREE #1 using 59 threads.
+  opDifference
+    hap2.meryl
+    hap1.meryl
+    output to hap2_only.meryl
+
+Cleaning up.
+
+Bye.
+
+Found 1 command tree.
+
+PROCESSING TREE #1 using 59 threads.
+  opDifference
+    hap1.meryl
+    hap2.meryl
+    output to hap1_only.meryl
+
+Cleaning up.
+
+Bye.
+
+Found 1 command tree.
+
+PROCESSING TREE #1 using 59 threads.
+  opIntersect
+    hap1.meryl
+    hap2.meryl
+    output to hap1_shrd.meryl
+
+Cleaning up.
+
+Bye.
+
+# hap1 only
+
+Found 1 command tree.
+
+PROCESSING TREE #1 using 59 threads.
+  opIntersect
+    child.meryl
+    hap1_only.meryl
+    output to read.k21.hap1.meryl
+
+Cleaning up.
+
+Bye.
+
+# hap2 only
+
+Found 1 command tree.
+
+PROCESSING TREE #1 using 59 threads.
+  opIntersect
+    child.meryl
+    hap2_only.meryl
+    output to read.k21.hap2.meryl
+
+Cleaning up.
+
+Bye.
+
+# shared (hap1 and hap2)
+
+Found 1 command tree.
+
+PROCESSING TREE #1 using 59 threads.
+  opIntersect
+    child.meryl
+    hap1_shrd.meryl
+    output to read.k21.shrd.meryl
+
+Cleaning up.
+
+Bye.
+
+# Write output
+
+Found 1 command tree.
+
+Found 1 command tree.
+
+Found 1 command tree.
+
+Found 1 command tree.
+
+Plot hic.spectra-asm.hist
+Rscript /data/leuven/381/vsc38158/conda-envs/hvt/b67c5a609bc0194e24aabca7e7764957_/share/merqury/plot/plot_spectra_cn.R -f hic.spectra-asm.hist -o hic.spectra-asm -z hic.dist_only.hist
+Loading required package: argparse
+Loading required package: ggplot2
+Loading required package: scales
+[1] "x_max: 75"
+[1] "y_max: 133882832.6"
+[1] "## Line graph"
+[1] "## Area under the curve filled"
+[1] "## Stacked"
+Warning messages:
+1: The `size` argument of `element_rect()` is deprecated as of ggplot2 3.4.0.
+ℹ Please use the `linewidth` argument instead. 
+2: Using `size` aesthetic for lines was deprecated in ggplot2 3.4.0.
+ℹ Please use `linewidth` instead. 
+
+Clean up
+
+Done!

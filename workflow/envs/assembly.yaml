@@ -1,0 +1,6 @@
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - hifiasm>=0.24
+  - yak>=0.1

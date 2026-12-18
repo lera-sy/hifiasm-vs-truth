@@ -13,12 +13,14 @@ use-conda: true
 latency-wait: 120
 retries: 1
 rerun-incomplete: true
+rerun-triggers: mtime     # rerun only missing/outdated files; never redo big downloads for bookkeeping reasons
 keep-going: true
 printshellcmds: true
 
 default-resources:
   slurm_account: lp_edu_large_omics
   slurm_partition: batch
+  slurm_cluster: wice   # VSC Leuven: every sbatch must name a cluster (plugin adds --clusters)
   runtime: 120          # minutes
   mem_mb: 4000
 
@@ -26,3 +28,14 @@ default-resources:
 set-resources:
   download_read:
     slurm_partition: batch_long
+  # hifiasm: Mindwell Granite Rapids thin nodes (192 cores, 768 GB). A 30x human
+  # genome needs well over 100 GB peak, which is tight on wICE's 256 GB nodes.
+  hifiasm_hifi_only:
+    slurm_cluster: mindwell
+    slurm_partition: batch_graniterapids
+  hifiasm_trio:
+    slurm_cluster: mindwell
+    slurm_partition: batch_graniterapids
+  hifiasm_hic:
+    slurm_cluster: mindwell
+    slurm_partition: batch_graniterapids

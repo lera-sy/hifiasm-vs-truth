@@ -1,0 +1,7 @@
+label	category	diffs	phasing_exact	phasing_exact_snv	phasing_share
+KSA001:trio:maternal	issues	1422	466	110	0.3277
+KSA001:trio:maternal	satellite	5517	693	641	0.1256
+KSA001:trio:maternal	segdup	20930	10922	5417	0.5218
+KSA001:trio:maternal	str	731	493	268	0.6744
+KSA001:trio:maternal	rest	60359	37480	20432	0.6210
+KSA001:trio:maternal	all_but_issues	87537	49588	26758	0.5665

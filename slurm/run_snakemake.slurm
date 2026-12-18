@@ -20,6 +20,14 @@ cd "${SLURM_SUBMIT_DIR}"
 mkdir -p logs
 
 # Environment with snakemake + slurm executor plugin (created once, see README).
-source "${VSC_DATA}/miniforge3/bin/activate" snakemake
+source ~/miniconda3/etc/profile.d/conda.sh
+eval "$(conda shell.bash hook)"
+conda activate "${VSC_DATA}/conda-envs/snakemake" 2>/dev/null || conda activate snakemake
+export PATH="$HOME/miniconda3/condabin:$PATH"
+
+export SLURM_CLUSTERS="${SLURM_CLUSTER_NAME}"
 
 snakemake --profile profiles/vsc --conda-prefix "${VSC_DATA}/conda-envs/hvt" "$@"
+
+
+

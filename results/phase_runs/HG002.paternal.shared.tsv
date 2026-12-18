@@ -1,0 +1,3 @@
+mode_a	mode_b	blocks_a	overlapping_b	same_breakpoints	sites_in_a	sites_in_a_also_diff_in_b
+trio	hic	177	48	40	4521	969
+hic	trio	356	48	40	11277	1074

@@ -1,0 +1,7 @@
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - minimap2>=2.28      # ships paftools.js (needs k8, pulled in as a dependency)
+  - k8
+  - htslib

@@ -23,6 +23,7 @@ genome_size: 3.1g
 target_coverage:
   hifi: 30
   illumina: 23        # KSA001 mother has ~23x, the lowest parent in either trio
+  hic: 30             # Hi-C for the third assembly mode; KSA001 has ~35x, HG002 more
 downsample_seed: 42
 
 # ---------------------------------------------------------------------------
@@ -45,3 +46,21 @@ units: config/units.tsv
 bioprojects:
   HG002: PRJNA1028149   # GIAB trio, PacBio Revio HiFi
   KSA001: PRJNA891101   # Saudi trio, HiFi + ONT + Hi-C + Illumina
+
+# ---------------------------------------------------------------------------
+# Phase 5: annotation tracks of the truth (HG002 Q100 v1.1, chr names like chr1_PATERNAL).
+# Only trios listed here get the stratified analysis.
+# ---------------------------------------------------------------------------
+strata:
+  HG002:
+    base: https://s3-us-west-2.amazonaws.com/human-pangenomics/T2T/HG002/assemblies/annotation
+    censat: centromere/hg002v1.1_v2.0/hg002v1.1.cenSatv2.0.noheader.bed
+    segdup: segdups/hg002v1.1.SDs.013025.bed
+    str: seqfeatures/v1.1.mnr10.bed
+    hets_paternal: haplotypes/pat.v1.1.hets.v1.0.bb
+    hets_maternal: haplotypes/mat.v1.1.hets.v1.0.bb
+    issues:   # truth's own low-confidence regions; first reachable URL is used (optional)
+      - https://s3-us-west-2.amazonaws.com/human-pangenomics/T2T/HG002/assemblies/annotation/assemblyissues/hg002v1.1_issues.v4.bb
+      - https://s3-us-west-2.amazonaws.com/human-pangenomics/T2T/HG002/assemblies/annotation/assemblies/issues/hg002v1.1_issues.v4.bb
+      - https://s3-us-west-2.amazonaws.com/human-pangenomics/T2T/HG002/assemblies/issues/hg002v1.1_issues.v4.bb
+      - https://s3-us-west-2.amazonaws.com/human-pangenomics/T2T/HG002/assemblies/annotation/issues/hg002v1.1_issues.v4.bb

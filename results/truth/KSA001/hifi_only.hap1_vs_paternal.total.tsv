@@ -1,0 +1,2 @@
+label	truth_bp_hit	covered_bp	aligned_bp	identity	n_alignments	snv	indel	errors_per_mb
+KSA001:hifi_only.hap1_vs_paternal	3027470517	2969341841	3035177098	0.99328	9330	1588617	388241	665.8

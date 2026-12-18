@@ -1,17 +1,17 @@
 """Helpers shared by all rules."""
 
 
-def units_of(trio, role):
-    """All unit rows for one person in one trio."""
-    sel = units[(units["trio"] == trio) & (units["role"] == role)]
+def units_of(trio, role, platform):
+    """All unit rows of one data type (hifi | illumina | hic) for one person in one trio."""
+    sel = units[(units["trio"] == trio) & (units["role"] == role) & (units["platform"] == platform)]
     if sel.empty:
-        raise ValueError(f"No units for {trio}/{role} in {config['units']}")
+        raise ValueError(f"No {platform} units for {trio}/{role} in {config['units']}")
     return sel
 
 
-def raw_reads(trio, role, read):
-    """Downloaded FASTQ files for one person; read is 'R1' or 'R2'."""
-    return [f"{RAW}/{trio}/{role}/{u}_{read}.fq.gz" for u in units_of(trio, role)["unit"]]
+def raw_reads(trio, role, read, platform):
+    """Downloaded FASTQ files of one data type for one person; read is 'R1' or 'R2'."""
+    return [f"{RAW}/{trio}/{role}/{u}_{read}.fq.gz" for u in units_of(trio, role, platform)["unit"]]
 
 
 def unit_url(wildcards):

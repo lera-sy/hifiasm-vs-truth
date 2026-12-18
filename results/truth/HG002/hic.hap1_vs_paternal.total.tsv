@@ -1,0 +1,2 @@
+label	truth_bp_hit	covered_bp	aligned_bp	identity	n_alignments	snv	indel	errors_per_mb
+HG002:hic.hap1_vs_paternal	2947895164	2838246060	2883905251	0.993483	5180	2081341	485666	904.4

@@ -1,0 +1,6 @@
+file	format	type	num_seqs	sum_len	min_len	avg_len	max_len	Q1	Q2	Q3	sum_gap	N50	N50_num	Q20(%)	Q30(%)	AvgQual	GC(%)	sum_n
+/gpfs1/scratch/381/vsc38158/hvt/work/HG002/reads/child.hifi.fq.gz	FASTQ	DNA	6010065	93000014840	76	15474.0	55045	12063	15310	18850	0	16990	2218912	96	92	23.68	40.26	0
+/gpfs1/scratch/381/vsc38158/hvt/work/HG002/reads/father.illumina.R1.fq.gz	FASTQ	DNA	236092708	35649998908	151	151.0	151	151	151	151	0	151	118046354	97	93	25.77	41.22	1191067
+/gpfs1/scratch/381/vsc38158/hvt/work/HG002/reads/father.illumina.R2.fq.gz	FASTQ	DNA	236092708	35649998908	151	151.0	151	151	151	151	0	151	118046354	96	90	24.22	41.24	721544
+/gpfs1/scratch/381/vsc38158/hvt/work/HG002/reads/mother.illumina.R1.fq.gz	FASTQ	DNA	236092708	35649998908	151	151.0	151	151	151	151	0	151	118046354	97	93	25.93	41.39	1185723
+/gpfs1/scratch/381/vsc38158/hvt/work/HG002/reads/mother.illumina.R2.fq.gz	FASTQ	DNA	236092708	35649998908	151	151.0	151	151	151	151	0	151	118046354	96	91	24.64	41.42	718548

@@ -1,0 +1,637 @@
+Usage: ./spectra-hap.sh [-c] <reads.meryl> <hap1.meryl> <hap2.meryl> <asm1.fasta> [asm2.fasta] <out-prefix>
+
+
+Found 1 command tree.
+
+PROCESSING TREE #1 using 59 threads.
+  opLessThan
+    child.meryl
+    print to (stdout)
+Detected k-mer size 21
+No modules available..
+
+=== Get histogram per inherited hap-mers ===
+
+=== Start processing mat.hapmer from hap1 ===
+
+# Hap-mer completeness for mat.hapmer in hap1
+
+Found 1 command tree.
+
+PROCESSING TREE #1 using 59 threads.
+  opIntersect
+    mat.hapmer.meryl
+    hap1.meryl
+    output to mat.hapmer.hap1.meryl
+
+Cleaning up.
+
+Bye.
+
+Found 1 command tree.
+
+Found 1 command tree.
+
+=== Copy-number histogram per haplotype specific k-mers ===
+
+Read-only ..
+
+Found 1 command tree.
+
+PROCESSING TREE #1 using 59 threads.
+  opDifference
+    mat.hapmer.meryl
+    hap1.meryl
+    output to read.mat.hapmer.0.meryl
+
+Cleaning up.
+
+Bye.
+
+Found 1 command tree.
+
+Copy = 1 ..
+
+Found 1 command tree.
+
+PROCESSING TREE #1 using 59 threads.
+  opIntersect
+    mat.hapmer.hap1.meryl
+    opEqualTo
+      threshold=1
+      hap1.meryl
+    output to read.mat.hapmer.1.meryl
+
+Cleaning up.
+
+Bye.
+
+Found 1 command tree.
+
+Copy = 2 ..
+
+Found 1 command tree.
+
+PROCESSING TREE #1 using 59 threads.
+  opIntersect
+    mat.hapmer.hap1.meryl
+    opEqualTo
+      threshold=2
+      hap1.meryl
+    output to read.mat.hapmer.2.meryl
+
+Cleaning up.
+
+Bye.
+
+Found 1 command tree.
+
+Copy = 3 ..
+
+Found 1 command tree.
+
+PROCESSING TREE #1 using 59 threads.
+  opIntersect
+    mat.hapmer.hap1.meryl
+    opEqualTo
+      threshold=3
+      hap1.meryl
+    output to read.mat.hapmer.3.meryl
+
+Cleaning up.
+
+Bye.
+
+Found 1 command tree.
+
+Copy = 4 ..
+
+Found 1 command tree.
+
+PROCESSING TREE #1 using 59 threads.
+  opIntersect
+    mat.hapmer.hap1.meryl
+    opEqualTo
+      threshold=4
+      hap1.meryl
+    output to read.mat.hapmer.4.meryl
+
+Cleaning up.
+
+Bye.
+
+Found 1 command tree.
+
+Copy >4 ..
+
+Found 1 command tree.
+
+PROCESSING TREE #1 using 59 threads.
+  opIntersect
+    mat.hapmer.hap1.meryl
+    opGreaterThan
+      threshold=4
+      hap1.meryl
+    output to read.mat.hapmer.gt4.meryl
+
+Cleaning up.
+
+Bye.
+
+Found 1 command tree.
+
+# Plot hifi_only.hap1.mat.hapmer.spectra-hap-cn.hist
+	/data/leuven/381/vsc38158/conda-envs/hvt/b67c5a609bc0194e24aabca7e7764957_/share/merqury/plot/plot_spectra_cn.R -f hifi_only.hap1.mat.hapmer.spectra-hap-cn.hist -o hifi_only.hap1.mat.hapmer.spectra-cn
+Loading required package: argparse
+Loading required package: ggplot2
+Loading required package: scales
+[1] "x_max: 37.5"
+[1] "y_max: 909104.9"
+[1] "## Line graph"
+[1] "## Area under the curve filled"
+[1] "## Stacked"
+Warning messages:
+1: The `size` argument of `element_rect()` is deprecated as of ggplot2 3.4.0.
+ℹ Please use the `linewidth` argument instead. 
+2: Using `size` aesthetic for lines was deprecated in ggplot2 3.4.0.
+ℹ Please use `linewidth` instead. 
+
+=== Start processing pat.hapmer from hap1 ===
+
+# Hap-mer completeness for pat.hapmer in hap1
+
+Found 1 command tree.
+
+PROCESSING TREE #1 using 59 threads.
+  opIntersect
+    pat.hapmer.meryl
+    hap1.meryl
+    output to pat.hapmer.hap1.meryl
+
+Cleaning up.
+
+Bye.
+
+Found 1 command tree.
+
+Found 1 command tree.
+
+=== Copy-number histogram per haplotype specific k-mers ===
+
+Read-only ..
+
+Found 1 command tree.
+
+PROCESSING TREE #1 using 59 threads.
+  opDifference
+    pat.hapmer.meryl
+    hap1.meryl
+    output to read.pat.hapmer.0.meryl
+
+Cleaning up.
+
+Bye.
+
+Found 1 command tree.
+
+Copy = 1 ..
+
+Found 1 command tree.
+
+PROCESSING TREE #1 using 59 threads.
+  opIntersect
+    pat.hapmer.hap1.meryl
+    opEqualTo
+      threshold=1
+      hap1.meryl
+    output to read.pat.hapmer.1.meryl
+
+Cleaning up.
+
+Bye.
+
+Found 1 command tree.
+
+Copy = 2 ..
+
+Found 1 command tree.
+
+PROCESSING TREE #1 using 59 threads.
+  opIntersect
+    pat.hapmer.hap1.meryl
+    opEqualTo
+      threshold=2
+      hap1.meryl
+    output to read.pat.hapmer.2.meryl
+
+Cleaning up.
+
+Bye.
+
+Found 1 command tree.
+
+Copy = 3 ..
+
+Found 1 command tree.
+
+PROCESSING TREE #1 using 59 threads.
+  opIntersect
+    pat.hapmer.hap1.meryl
+    opEqualTo
+      threshold=3
+      hap1.meryl
+    output to read.pat.hapmer.3.meryl
+
+Cleaning up.
+
+Bye.
+
+Found 1 command tree.
+
+Copy = 4 ..
+
+Found 1 command tree.
+
+PROCESSING TREE #1 using 59 threads.
+  opIntersect
+    pat.hapmer.hap1.meryl
+    opEqualTo
+      threshold=4
+      hap1.meryl
+    output to read.pat.hapmer.4.meryl
+
+Cleaning up.
+
+Bye.
+
+Found 1 command tree.
+
+Copy >4 ..
+
+Found 1 command tree.
+
+PROCESSING TREE #1 using 59 threads.
+  opIntersect
+    pat.hapmer.hap1.meryl
+    opGreaterThan
+      threshold=4
+      hap1.meryl
+    output to read.pat.hapmer.gt4.meryl
+
+Cleaning up.
+
+Bye.
+
+Found 1 command tree.
+
+# Plot hifi_only.hap1.pat.hapmer.spectra-hap-cn.hist
+	/data/leuven/381/vsc38158/conda-envs/hvt/b67c5a609bc0194e24aabca7e7764957_/share/merqury/plot/plot_spectra_cn.R -f hifi_only.hap1.pat.hapmer.spectra-hap-cn.hist -o hifi_only.hap1.pat.hapmer.spectra-cn
+Loading required package: argparse
+Loading required package: ggplot2
+Loading required package: scales
+[1] "x_max: 37.5"
+[1] "y_max: 1415135.7"
+[1] "## Line graph"
+[1] "## Area under the curve filled"
+[1] "## Stacked"
+Warning messages:
+1: The `size` argument of `element_rect()` is deprecated as of ggplot2 3.4.0.
+ℹ Please use the `linewidth` argument instead. 
+2: Using `size` aesthetic for lines was deprecated in ggplot2 3.4.0.
+ℹ Please use `linewidth` instead. 
+
+=== Start processing mat.hapmer from hap2 ===
+
+# Hap-mer completeness for mat.hapmer in hap2
+
+Found 1 command tree.
+
+PROCESSING TREE #1 using 59 threads.
+  opIntersect
+    mat.hapmer.meryl
+    hap2.meryl
+    output to mat.hapmer.hap2.meryl
+
+Cleaning up.
+
+Bye.
+
+Found 1 command tree.
+
+Found 1 command tree.
+
+=== Copy-number histogram per haplotype specific k-mers ===
+
+Read-only ..
+
+Found 1 command tree.
+
+PROCESSING TREE #1 using 59 threads.
+  opDifference
+    mat.hapmer.meryl
+    hap2.meryl
+    output to read.mat.hapmer.0.meryl
+
+Cleaning up.
+
+Bye.
+
+Found 1 command tree.
+
+Copy = 1 ..
+
+Found 1 command tree.
+
+PROCESSING TREE #1 using 59 threads.
+  opIntersect
+    mat.hapmer.hap2.meryl
+    opEqualTo
+      threshold=1
+      hap2.meryl
+    output to read.mat.hapmer.1.meryl
+
+Cleaning up.
+
+Bye.
+
+Found 1 command tree.
+
+Copy = 2 ..
+
+Found 1 command tree.
+
+PROCESSING TREE #1 using 59 threads.
+  opIntersect
+    mat.hapmer.hap2.meryl
+    opEqualTo
+      threshold=2
+      hap2.meryl
+    output to read.mat.hapmer.2.meryl
+
+Cleaning up.
+
+Bye.
+
+Found 1 command tree.
+
+Copy = 3 ..
+
+Found 1 command tree.
+
+PROCESSING TREE #1 using 59 threads.
+  opIntersect
+    mat.hapmer.hap2.meryl
+    opEqualTo
+      threshold=3
+      hap2.meryl
+    output to read.mat.hapmer.3.meryl
+
+Cleaning up.
+
+Bye.
+
+Found 1 command tree.
+
+Copy = 4 ..
+
+Found 1 command tree.
+
+PROCESSING TREE #1 using 59 threads.
+  opIntersect
+    mat.hapmer.hap2.meryl
+    opEqualTo
+      threshold=4
+      hap2.meryl
+    output to read.mat.hapmer.4.meryl
+
+Cleaning up.
+
+Bye.
+
+Found 1 command tree.
+
+Copy >4 ..
+
+Found 1 command tree.
+
+PROCESSING TREE #1 using 59 threads.
+  opIntersect
+    mat.hapmer.hap2.meryl
+    opGreaterThan
+      threshold=4
+      hap2.meryl
+    output to read.mat.hapmer.gt4.meryl
+
+Cleaning up.
+
+Bye.
+
+Found 1 command tree.
+
+# Plot hifi_only.hap2.mat.hapmer.spectra-hap-cn.hist
+	/data/leuven/381/vsc38158/conda-envs/hvt/b67c5a609bc0194e24aabca7e7764957_/share/merqury/plot/plot_spectra_cn.R -f hifi_only.hap2.mat.hapmer.spectra-hap-cn.hist -o hifi_only.hap2.mat.hapmer.spectra-cn
+Loading required package: argparse
+Loading required package: ggplot2
+Loading required package: scales
+[1] "x_max: 37.5"
+[1] "y_max: 914342"
+[1] "## Line graph"
+[1] "## Area under the curve filled"
+[1] "## Stacked"
+Warning messages:
+1: The `size` argument of `element_rect()` is deprecated as of ggplot2 3.4.0.
+ℹ Please use the `linewidth` argument instead. 
+2: Using `size` aesthetic for lines was deprecated in ggplot2 3.4.0.
+ℹ Please use `linewidth` instead. 
+
+=== Start processing pat.hapmer from hap2 ===
+
+# Hap-mer completeness for pat.hapmer in hap2
+
+Found 1 command tree.
+
+PROCESSING TREE #1 using 59 threads.
+  opIntersect
+    pat.hapmer.meryl
+    hap2.meryl
+    output to pat.hapmer.hap2.meryl
+
+Cleaning up.
+
+Bye.
+
+Found 1 command tree.
+
+Found 1 command tree.
+
+=== Copy-number histogram per haplotype specific k-mers ===
+
+Read-only ..
+
+Found 1 command tree.
+
+PROCESSING TREE #1 using 59 threads.
+  opDifference
+    pat.hapmer.meryl
+    hap2.meryl
+    output to read.pat.hapmer.0.meryl
+
+Cleaning up.
+
+Bye.
+
+Found 1 command tree.
+
+Copy = 1 ..
+
+Found 1 command tree.
+
+PROCESSING TREE #1 using 59 threads.
+  opIntersect
+    pat.hapmer.hap2.meryl
+    opEqualTo
+      threshold=1
+      hap2.meryl
+    output to read.pat.hapmer.1.meryl
+
+Cleaning up.
+
+Bye.
+
+Found 1 command tree.
+
+Copy = 2 ..
+
+Found 1 command tree.
+
+PROCESSING TREE #1 using 59 threads.
+  opIntersect
+    pat.hapmer.hap2.meryl
+    opEqualTo
+      threshold=2
+      hap2.meryl
+    output to read.pat.hapmer.2.meryl
+
+Cleaning up.
+
+Bye.
+
+Found 1 command tree.
+
+Copy = 3 ..
+
+Found 1 command tree.
+
+PROCESSING TREE #1 using 59 threads.
+  opIntersect
+    pat.hapmer.hap2.meryl
+    opEqualTo
+      threshold=3
+      hap2.meryl
+    output to read.pat.hapmer.3.meryl
+
+Cleaning up.
+
+Bye.
+
+Found 1 command tree.
+
+Copy = 4 ..
+
+Found 1 command tree.
+
+PROCESSING TREE #1 using 59 threads.
+  opIntersect
+    pat.hapmer.hap2.meryl
+    opEqualTo
+      threshold=4
+      hap2.meryl
+    output to read.pat.hapmer.4.meryl
+
+Cleaning up.
+
+Bye.
+
+Found 1 command tree.
+
+Copy >4 ..
+
+Found 1 command tree.
+
+PROCESSING TREE #1 using 59 threads.
+  opIntersect
+    pat.hapmer.hap2.meryl
+    opGreaterThan
+      threshold=4
+      hap2.meryl
+    output to read.pat.hapmer.gt4.meryl
+
+Cleaning up.
+
+Bye.
+
+Found 1 command tree.
+
+# Plot hifi_only.hap2.pat.hapmer.spectra-hap-cn.hist
+	/data/leuven/381/vsc38158/conda-envs/hvt/b67c5a609bc0194e24aabca7e7764957_/share/merqury/plot/plot_spectra_cn.R -f hifi_only.hap2.pat.hapmer.spectra-hap-cn.hist -o hifi_only.hap2.pat.hapmer.spectra-cn
+Loading required package: argparse
+Loading required package: ggplot2
+Loading required package: scales
+[1] "x_max: 37.5"
+[1] "y_max: 1411648.7"
+[1] "## Line graph"
+[1] "## Area under the curve filled"
+[1] "## Stacked"
+Warning messages:
+1: The `size` argument of `element_rect()` is deprecated as of ggplot2 3.4.0.
+ℹ Please use the `linewidth` argument instead. 
+2: Using `size` aesthetic for lines was deprecated in ggplot2 3.4.0.
+ℹ Please use `linewidth` instead. 
+
+# Combined hap-mer completeness
+
+Found 1 command tree.
+
+PROCESSING TREE #1 using 59 threads.
+  opUnionSum
+    hap1.meryl
+    hap2.meryl
+    output to both.meryl
+
+Cleaning up.
+
+Bye.
+
+Found 1 command tree.
+
+PROCESSING TREE #1 using 59 threads.
+  opIntersect
+    both.meryl
+    mat.hapmer.meryl
+    output to mat.hapmer.both.meryl
+
+Cleaning up.
+
+Bye.
+
+Found 1 command tree.
+
+Found 1 command tree.
+
+Found 1 command tree.
+
+PROCESSING TREE #1 using 59 threads.
+  opIntersect
+    both.meryl
+    pat.hapmer.meryl
+    output to pat.hapmer.both.meryl
+
+Cleaning up.
+
+Bye.
+
+Found 1 command tree.
+
+Found 1 command tree.
+
+Bye!

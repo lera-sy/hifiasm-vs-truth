@@ -1,0 +1,11 @@
+trio	run	sample	platform	model	strategy	layout	gbases	est_cov	fastq_urls	submitted_urls
+HG002	SRR26402937	NIST HG003 NA24149	PACBIO_SMRT	Sequel II	WGS	SINGLE	99.1	32.0	https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR264/037/SRR26402937/SRR26402937_subreads.fastq.gz	
+HG002	SRR26402936	NIST HG004 NA24143	PACBIO_SMRT	Sequel II	WGS	SINGLE	102.1	32.9	https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR264/036/SRR26402936/SRR26402936_subreads.fastq.gz	
+HG002	SRR26402938	NIST HG002 NA24385	PACBIO_SMRT	Sequel II	WGS	SINGLE	101.0	32.6	https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR264/038/SRR26402938/SRR26402938_subreads.fastq.gz	
+KSA001	SRR29095922	KSA001.pat	ILLUMINA	Illumina NovaSeq 6000	WGS	PAIRED	91.0	29.3	https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR290/022/SRR29095922/SRR29095922_1.fastq.gz;https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR290/022/SRR29095922/SRR29095922_2.fastq.gz	
+KSA001	SRR21927834	KSA001	OXFORD_NANOPORE	PromethION	WGS	SINGLE	95.2	30.7	https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR219/034/SRR21927834/SRR21927834_1.fastq.gz	
+KSA001	SRR21927835	KSA001	ILLUMINA	Illumina NovaSeq 6000	WGS	PAIRED	155.4	50.1	https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR219/035/SRR21927835/SRR21927835_1.fastq.gz;https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR219/035/SRR21927835/SRR21927835_2.fastq.gz	
+KSA001	SRR21927833	KSA001	PACBIO_SMRT	PacBio RS	WGS	SINGLE	158.8	51.2	https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR219/033/SRR21927833/SRR21927833_subreads.fastq.gz	
+KSA001	SRR29092487	KSA001	ILLUMINA	Illumina NovaSeq 6000	Hi-C	PAIRED	110.1	35.5	https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR290/087/SRR29092487/SRR29092487_1.fastq.gz;https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR290/087/SRR29092487/SRR29092487_2.fastq.gz	
+KSA001	SRR21927836	KSA001	ILLUMINA	Illumina NovaSeq 6000	WGS	PAIRED	155.9	50.3	https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR219/036/SRR21927836/SRR21927836_1.fastq.gz;https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR219/036/SRR21927836/SRR21927836_2.fastq.gz	
+KSA001	SRR29122519	KSA001.mat	ILLUMINA	Illumina NovaSeq 6000	WGS	PAIRED	72.2	23.3	https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR291/019/SRR29122519/SRR29122519_1.fastq.gz;https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR291/019/SRR29122519/SRR29122519_2.fastq.gz	

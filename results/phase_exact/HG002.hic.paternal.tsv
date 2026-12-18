@@ -1,0 +1,7 @@
+label	category	diffs	phasing_exact	phasing_exact_snv	phasing_share
+HG002:hic:paternal	issues	788	168	117	0.2132
+HG002:hic:paternal	satellite	63355	33386	29910	0.5270
+HG002:hic:paternal	segdup	29255	13921	9131	0.4759
+HG002:hic:paternal	str	403	234	131	0.5806
+HG002:hic:paternal	rest	35096	16662	5365	0.4748
+HG002:hic:paternal	all_but_issues	128109	64203	44537	0.5012
