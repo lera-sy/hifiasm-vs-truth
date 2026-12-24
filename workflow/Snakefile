@@ -121,3 +121,32 @@ rule reference_phasing:
     """Score the reference haplotypes' phasing with the parents' k-mers (yak trioeval)."""
     input:
         expand(f"{EVAL}/{{trio}}/reference.{{ref}}.trioeval.txt", trio=TRIOS, ref=REF_HAPS),
+
+
+rule phasing:
+    """Phase 6 target: phasing differences by exact allele, shared blocks between trio and
+    Hi-C, and the references' own phasing scored with the parents' k-mers."""
+    input:
+        f"{PHASE_EXACT}/summary.tsv",
+        expand(f"{PHASE_RUNS}/{{trio}}.{{ref}}.shared.tsv", trio=TRIOS, ref=REF_HAPS),
+        expand(f"{EVAL}/{{trio}}/reference.{{ref}}.trioeval.txt", trio=TRIOS, ref=REF_HAPS),
+
+
+rule figures:
+    """README figures, made from the small tables in results/ only."""
+    input:
+        "results/strata/HG002/strata_summary.tsv",
+        expand("results/strata_derived/KSA001/{mode}.paternal.windows_1mb.tsv", mode=["trio", "hic"]),
+        expand(f"{PHASE_RUNS}/{{trio}}.{{ref}}.summary.tsv", trio=TRIOS, ref=REF_HAPS),
+        expand(f"{EVAL}/{{trio}}/reference.{{ref}}.trioeval.txt", trio=TRIOS, ref=REF_HAPS),
+        expand(f"{EVAL}/HG002/merqury_{{mode}}/{{mode}}.qv", mode=MODES),
+    output:
+        expand("results/figures/{f}.png",
+               f=["fig1_hg002_strata", "fig2_qv", "fig3_ksa001_chrX", "fig4_phasing"]),
+    conda:
+        "envs/figures.yaml"
+    shell:
+        "python workflow/scripts/make_figures.py results results/figures"
+
+
+localrules: figures

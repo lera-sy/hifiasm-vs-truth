@@ -1,6 +1,6 @@
 """Phase 3 — standard (reference-free) evaluation of every assembly.
 
-For each trio x mode (trio | hifi_only) x haplotype (hap1 | hap2):
+For each trio x mode (trio | hifi_only | hic) x haplotype (hap1 | hap2):
   - contiguity: N50/NG50 etc. from the .fai index (own script, one table per trio)
   - phasing: yak trioeval switch / hamming error rates against the parental k-mers
   - Merqury: consensus QV, k-mer completeness and the hap-mer blob plot
@@ -67,7 +67,10 @@ rule yak_trioeval:
     threads: 16
     shell:
         # The W line = switch errors, H line = hamming errors (see yak docs).
-        "yak trioeval -t {threads} {input.pat} {input.mat} {input.fa} > {output} 2> {log}"
+        # Only the summary lines are kept (W = switch, H = hamming, N = k-mer level); the
+        # per-contig lines are megabytes and are not used downstream.
+        "yak trioeval -t {threads} {input.pat} {input.mat} {input.fa} 2> {log} "
+        "| grep -E '^(C[[:space:]]+[WHN]|W|H|N)[[:space:]]' > {output}"
 
 
 # ---------------------------------------------------------------- k-mer dbs
@@ -280,4 +283,7 @@ rule yak_trioeval_reference:
         mem_mb=64000,
     threads: 16
     shell:
-        "yak trioeval -t {threads} {input.pat} {input.mat} {input.fa} > {output} 2> {log}"
+        # Only the summary lines are kept (W = switch, H = hamming, N = k-mer level); the
+        # per-contig lines are megabytes and are not used downstream.
+        "yak trioeval -t {threads} {input.pat} {input.mat} {input.fa} 2> {log} "
+        "| grep -E '^(C[[:space:]]+[WHN]|W|H|N)[[:space:]]' > {output}"

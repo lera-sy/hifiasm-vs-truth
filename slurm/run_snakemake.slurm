@@ -7,7 +7,7 @@
 #   sbatch --clusters=wice slurm/run_snakemake.slurm -n         # dry run only
 #
 #SBATCH --job-name=hvt-controller
-#SBATCH --account=lp_edu_large_omics
+#SBATCH --account=YOUR_SLURM_ACCOUNT
 #SBATCH --partition=batch_long
 #SBATCH --ntasks=1
 #SBATCH --cpus-per-task=1
