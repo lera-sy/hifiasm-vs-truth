@@ -18,7 +18,7 @@ keep-going: true
 printshellcmds: true
 
 default-resources:
-  slurm_account: lp_edu_large_omics
+  slurm_account: YOUR_SLURM_ACCOUNT   # set to your VSC credit account
   slurm_partition: batch
   slurm_cluster: wice   # VSC Leuven: every sbatch must name a cluster (plugin adds --clusters)
   runtime: 120          # minutes

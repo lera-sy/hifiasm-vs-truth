@@ -268,3 +268,100 @@ rule validate_strata:
     threads: 1
     shell:
         "python -I workflow/scripts/compare_strata.py {params.off} {params.der} {wildcards.trio}:{wildcards.ref} {output}"
+
+
+# ---------------------------------------------------------------- phasing analyses
+PHASE_EXACT = "results/phase_exact"
+PHASE_RUNS = "results/phase_runs"
+
+
+def _calls(w, mode, hap):
+    return f"{WORK}/{w.trio}/truth/{mode}.{hap}_vs_{w.ref}.calls.vcf.gz"
+
+
+def _paf(w, mode, hap):
+    return f"{WORK}/{w.trio}/truth/{mode}.{hap}_vs_{w.ref}.paf.gz"
+
+
+def _fixed_hap(ref):
+    return "hap1" if ref == "paternal" else "hap2"
+
+
+rule phase_exact:
+    """Differences where the assembly carries exactly the other parent's allele, per stratum
+    (derived strata, so HG002 and KSA001 are judged the same way)."""
+    input:
+        beds=expand(f"{WORK}/{{{{trio}}}}/strata_derived/{{{{ref}}}}/{{cat}}.bed",
+                    cat=["issues", "satellite", "segdup", "str", "rest"]),
+        hets=f"{DERIVED}/{{ref}}.hets.vcf.gz",
+        calls=lambda w: [_calls(w, w.mode, h) for h in HAPS],
+        choice=lambda w: [] if w.mode == "trio" else [f"{SD_RES}/{w.trio}/{w.mode}.{w.ref}.hap_choice.tsv"],
+    output:
+        f"{PHASE_EXACT}/{{trio}}.{{mode}}.{{ref}}.tsv",
+    wildcard_constraints:
+        mode=MODE_RE,
+        ref="paternal|maternal",
+    params:
+        strata=lambda w: f"{WORK}/{w.trio}/strata_derived/{w.ref}",
+        cands=lambda w: " ".join(f"--cand {h}:{_calls(w, w.mode, h)}" for h in HAPS),
+        sel=lambda w: (f"--fixed {_fixed_hap(w.ref)}" if w.mode == "trio"
+                       else f"--choice {SD_RES}/{w.trio}/{w.mode}.{w.ref}.hap_choice.tsv"),
+    log:
+        "logs/phasing/{trio}_{mode}_{ref}_exact.log",
+    conda:
+        "../envs/strata.yaml"
+    resources:
+        runtime=60,
+        mem_mb=16000,
+    threads: 1
+    shell:
+        "python -I workflow/scripts/phase_exact.py --strata {params.strata} --hets-vcf {input.hets} "
+        "--label {wildcards.trio}:{wildcards.mode}:{wildcards.ref} {params.cands} {params.sel} "
+        "--out {output} 2> {log}"
+
+
+rule phase_exact_table:
+    input:
+        expand(f"{PHASE_EXACT}/{{trio}}.{{mode}}.{{ref}}.tsv", trio=TRIOS, mode=MODES, ref=REF_HAPS),
+    output:
+        f"{PHASE_EXACT}/summary.tsv",
+    shell:
+        "head -1 {input[0]} > {output} && for f in {input}; do tail -n +2 $f; done >> {output}"
+
+
+rule phase_runs:
+    """Do trio and Hi-C differ from the reference in the same blocks, with the same breakpoints?"""
+    input:
+        hets=f"{DERIVED}/{{ref}}.hets.vcf.gz",
+        beds=expand(f"{WORK}/{{{{trio}}}}/strata_derived/{{{{ref}}}}/{{cat}}.bed", cat=["issues", "satellite"]),
+        trio=lambda w: [_calls(w, "trio", _fixed_hap(w.ref)), _paf(w, "trio", _fixed_hap(w.ref))],
+        hic=lambda w: [f(w, "hic", h) for h in HAPS for f in (_calls, _paf)],
+        choice=f"{SD_RES}/{{trio}}/hic.{{ref}}.hap_choice.tsv",
+    output:
+        summary=f"{PHASE_RUNS}/{{trio}}.{{ref}}.summary.tsv",
+        shared=f"{PHASE_RUNS}/{{trio}}.{{ref}}.shared.tsv",
+        trio_bed=f"{PHASE_RUNS}/{{trio}}.{{ref}}.trio.blocks.bed",
+        hic_bed=f"{PHASE_RUNS}/{{trio}}.{{ref}}.hic.blocks.bed",
+    wildcard_constraints:
+        ref="paternal|maternal",
+    params:
+        strata=lambda w: f"{WORK}/{w.trio}/strata_derived/{w.ref}",
+        prefix=lambda w: f"{PHASE_RUNS}/{w.trio}.{w.ref}",
+        trio=lambda w: (f"trio:{_fixed_hap(w.ref)}={_calls(w, 'trio', _fixed_hap(w.ref))},"
+                        f"{_paf(w, 'trio', _fixed_hap(w.ref))}:fixed={_fixed_hap(w.ref)}"),
+        hic=lambda w: ("hic:" + ";".join(f"{h}={_calls(w, 'hic', h)},{_paf(w, 'hic', h)}" for h in HAPS)
+                       + f":choice={SD_RES}/{w.trio}/hic.{w.ref}.hap_choice.tsv"),
+    log:
+        "logs/phasing/{trio}_{ref}_runs.log",
+    conda:
+        "../envs/strata.yaml"
+    resources:
+        runtime=2 * 60,
+        mem_mb=24000,
+    threads: 1
+    shell:
+        "python -I workflow/scripts/phase_runs.py --hets-vcf {input.hets} --strata {params.strata} "
+        "--out {params.prefix} --mode '{params.trio}' --mode '{params.hic}' 2> {log}"
+
+
+localrules: phase_exact_table
